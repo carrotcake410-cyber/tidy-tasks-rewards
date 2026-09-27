@@ -306,7 +306,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      add_points: { Args: { _delta: number }; Returns: number }
+      [_ in never]: never
     }
     Enums: {
       plan_type: "gratuito" | "premium"
