@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedEspaciosRouteImport } from './routes/_authenticated/espacios'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedTareasRouteImport } from './routes/_authenticated/tareas'
+import { Route as AuthenticatedEspacioSpaceIdRouteImport } from './routes/_authenticated/espacio.$spaceId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +31,69 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedEspaciosRoute = AuthenticatedEspaciosRouteImport.update({
+  id: '/espacios',
+  path: '/espacios',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   id: '/inicio',
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTareasRoute = AuthenticatedTareasRouteImport.update({
+  id: '/tareas',
+  path: '/tareas',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedEspacioSpaceIdRoute =
+  AuthenticatedEspacioSpaceIdRouteImport.update({
+    id: '/espacio/$spaceId',
+    path: '/espacio/$spaceId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/espacios': typeof AuthenticatedEspaciosRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/tareas': typeof AuthenticatedTareasRoute
+  '/espacio/$spaceId': typeof AuthenticatedEspacioSpaceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/espacios': typeof AuthenticatedEspaciosRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/tareas': typeof AuthenticatedTareasRoute
+  '/espacio/$spaceId': typeof AuthenticatedEspacioSpaceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/espacios': typeof AuthenticatedEspaciosRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/tareas': typeof AuthenticatedTareasRoute
+  '/_authenticated/espacio/$spaceId': typeof AuthenticatedEspacioSpaceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/inicio'
+  fullPaths:
+    '/' | '/auth' | '/espacios' | '/inicio' | '/tareas' | '/espacio/$spaceId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/inicio'
-  id: '__root__' | '/' | '/_authenticated' | '/auth' | '/_authenticated/inicio'
+  to: '/' | '/auth' | '/espacios' | '/inicio' | '/tareas' | '/espacio/$spaceId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/espacios'
+    | '/_authenticated/inicio'
+    | '/_authenticated/tareas'
+    | '/_authenticated/espacio/$spaceId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -88,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/espacios': {
+      id: '/_authenticated/espacios'
+      path: '/espacios'
+      fullPath: '/espacios'
+      preLoaderRoute: typeof AuthenticatedEspaciosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/inicio': {
       id: '/_authenticated/inicio'
       path: '/inicio'
@@ -95,15 +139,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/tareas': {
+      id: '/_authenticated/tareas'
+      path: '/tareas'
+      fullPath: '/tareas'
+      preLoaderRoute: typeof AuthenticatedTareasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/espacio/$spaceId': {
+      id: '/_authenticated/espacio/$spaceId'
+      path: '/espacio/$spaceId'
+      fullPath: '/espacio/$spaceId'
+      preLoaderRoute: typeof AuthenticatedEspacioSpaceIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedEspaciosRoute: typeof AuthenticatedEspaciosRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedTareasRoute: typeof AuthenticatedTareasRoute
+  AuthenticatedEspacioSpaceIdRoute: typeof AuthenticatedEspacioSpaceIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedEspaciosRoute: AuthenticatedEspaciosRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedTareasRoute: AuthenticatedTareasRoute,
+  AuthenticatedEspacioSpaceIdRoute: AuthenticatedEspacioSpaceIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
