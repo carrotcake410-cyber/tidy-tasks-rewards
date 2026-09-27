@@ -14,16 +14,303 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      course_progress: {
+        Row: {
+          completed: boolean
+          completed_at: string
+          id: string
+          module_number: number
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          completed_at?: string
+          id?: string
+          module_number: number
+          user_id: string
+        }
+        Update: {
+          completed?: boolean
+          completed_at?: string
+          id?: string
+          module_number?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          plan: Database["public"]["Enums"]["plan_type"]
+          points: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string
+          id: string
+          plan?: Database["public"]["Enums"]["plan_type"]
+          points?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          plan?: Database["public"]["Enums"]["plan_type"]
+          points?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      purchases: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          item_name: string
+          purchased_at: string
+          quantity: number
+          supply_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          id?: string
+          item_name: string
+          purchased_at?: string
+          quantity?: number
+          supply_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          item_name?: string
+          purchased_at?: string
+          quantity?: number
+          supply_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchases_supply_id_fkey"
+            columns: ["supply_id"]
+            isOneToOne: false
+            referencedRelation: "supplies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      redemptions: {
+        Row: {
+          cost_points: number
+          id: string
+          redeemed_at: string
+          reward_id: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          cost_points: number
+          id?: string
+          redeemed_at?: string
+          reward_id?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          cost_points?: number
+          id?: string
+          redeemed_at?: string
+          reward_id?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "redemptions_reward_id_fkey"
+            columns: ["reward_id"]
+            isOneToOne: false
+            referencedRelation: "rewards"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rewards: {
+        Row: {
+          cost_points: number
+          created_at: string
+          id: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          cost_points?: number
+          created_at?: string
+          id?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          cost_points?: number
+          created_at?: string
+          id?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      rooms: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          space_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          space_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          space_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rooms_space_id_fkey"
+            columns: ["space_id"]
+            isOneToOne: false
+            referencedRelation: "spaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      spaces: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          type: Database["public"]["Enums"]["space_type"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          type?: Database["public"]["Enums"]["space_type"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          type?: Database["public"]["Enums"]["space_type"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      supplies: {
+        Row: {
+          created_at: string
+          id: string
+          low_stock_threshold: number
+          name: string
+          quantity: number
+          unit: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          low_stock_threshold?: number
+          name: string
+          quantity?: number
+          unit?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          low_stock_threshold?: number
+          name?: string
+          quantity?: number
+          unit?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      tasks: {
+        Row: {
+          actual_minutes: number | null
+          completed: boolean
+          completed_at: string | null
+          created_at: string
+          estimated_minutes: number
+          id: string
+          points: number
+          room_id: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          actual_minutes?: number | null
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          estimated_minutes?: number
+          id?: string
+          points?: number
+          room_id?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          actual_minutes?: number | null
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          estimated_minutes?: number
+          id?: string
+          points?: number
+          room_id?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tasks_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      add_points: { Args: { _delta: number }; Returns: number }
     }
     Enums: {
-      [_ in never]: never
+      plan_type: "gratuito" | "premium"
+      space_type: "hogar" | "oficina" | "comercio" | "hotel"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +437,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      plan_type: ["gratuito", "premium"],
+      space_type: ["hogar", "oficina", "comercio", "hotel"],
+    },
   },
 } as const
