@@ -14,6 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
+      budgets: {
+        Row: {
+          amount: number
+          client_name: string
+          created_at: string
+          id: string
+          service_name: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          client_name: string
+          created_at?: string
+          id?: string
+          service_name: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          client_name?: string
+          created_at?: string
+          id?: string
+          service_name?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      certificates: {
+        Row: {
+          display_name: string
+          id: string
+          issued_at: string
+          learned_techniques: string[]
+          specialty: string
+          updated_at: string
+          user_id: string
+          verification_code: string
+        }
+        Insert: {
+          display_name: string
+          id?: string
+          issued_at?: string
+          learned_techniques?: string[]
+          specialty?: string
+          updated_at?: string
+          user_id: string
+          verification_code?: string
+        }
+        Update: {
+          display_name?: string
+          id?: string
+          issued_at?: string
+          learned_techniques?: string[]
+          specialty?: string
+          updated_at?: string
+          user_id?: string
+          verification_code?: string
+        }
+        Relationships: []
+      }
       course_progress: {
         Row: {
           completed: boolean
@@ -34,6 +100,33 @@ export type Database = {
           completed_at?: string
           id?: string
           module_number?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      income_entries: {
+        Row: {
+          amount: number
+          concept: string
+          created_at: string
+          id: string
+          received_at: string
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          concept: string
+          created_at?: string
+          id?: string
+          received_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          concept?: string
+          created_at?: string
+          id?: string
+          received_at?: string
           user_id?: string
         }
         Relationships: []

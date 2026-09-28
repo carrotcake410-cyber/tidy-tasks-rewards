@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as VerificarRouteImport } from './routes/verificar'
+import { Route as AuthenticatedBancoRouteImport } from './routes/_authenticated/banco'
 import { Route as AuthenticatedCursoRouteImport } from './routes/_authenticated/curso'
 import { Route as AuthenticatedEspaciosRouteImport } from './routes/_authenticated/espacios'
 import { Route as AuthenticatedGastosRouteImport } from './routes/_authenticated/gastos'
@@ -35,6 +37,16 @@ const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
+} as any)
+const VerificarRoute = VerificarRouteImport.update({
+  id: '/verificar',
+  path: '/verificar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBancoRoute = AuthenticatedBancoRouteImport.update({
+  id: '/banco',
+  path: '/banco',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedCursoRoute = AuthenticatedCursoRouteImport.update({
   id: '/curso',
@@ -87,6 +99,8 @@ const AuthenticatedEspacioSpaceIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/verificar': typeof VerificarRoute
+  '/banco': typeof AuthenticatedBancoRoute
   '/curso': typeof AuthenticatedCursoRoute
   '/espacios': typeof AuthenticatedEspaciosRoute
   '/gastos': typeof AuthenticatedGastosRoute
@@ -100,6 +114,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/verificar': typeof VerificarRoute
+  '/banco': typeof AuthenticatedBancoRoute
   '/curso': typeof AuthenticatedCursoRoute
   '/espacios': typeof AuthenticatedEspaciosRoute
   '/gastos': typeof AuthenticatedGastosRoute
@@ -115,6 +131,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/verificar': typeof VerificarRoute
+  '/_authenticated/banco': typeof AuthenticatedBancoRoute
   '/_authenticated/curso': typeof AuthenticatedCursoRoute
   '/_authenticated/espacios': typeof AuthenticatedEspaciosRoute
   '/_authenticated/gastos': typeof AuthenticatedGastosRoute
@@ -130,6 +148,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/verificar'
+    | '/banco'
     | '/curso'
     | '/espacios'
     | '/gastos'
@@ -143,6 +163,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/verificar'
+    | '/banco'
     | '/curso'
     | '/espacios'
     | '/gastos'
@@ -157,6 +179,8 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/verificar'
+    | '/_authenticated/banco'
     | '/_authenticated/curso'
     | '/_authenticated/espacios'
     | '/_authenticated/gastos'
@@ -172,6 +196,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  VerificarRoute: typeof VerificarRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -196,6 +221,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/verificar': {
+      id: '/verificar'
+      path: '/verificar'
+      fullPath: '/verificar'
+      preLoaderRoute: typeof VerificarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/banco': {
+      id: '/_authenticated/banco'
+      path: '/banco'
+      fullPath: '/banco'
+      preLoaderRoute: typeof AuthenticatedBancoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/curso': {
       id: '/_authenticated/curso'
@@ -264,6 +303,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBancoRoute: typeof AuthenticatedBancoRoute
   AuthenticatedCursoRoute: typeof AuthenticatedCursoRoute
   AuthenticatedEspaciosRoute: typeof AuthenticatedEspaciosRoute
   AuthenticatedGastosRoute: typeof AuthenticatedGastosRoute
@@ -276,6 +316,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBancoRoute: AuthenticatedBancoRoute,
   AuthenticatedCursoRoute: AuthenticatedCursoRoute,
   AuthenticatedEspaciosRoute: AuthenticatedEspaciosRoute,
   AuthenticatedGastosRoute: AuthenticatedGastosRoute,
@@ -294,6 +335,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  VerificarRoute: VerificarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
