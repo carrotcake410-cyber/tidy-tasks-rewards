@@ -399,16 +399,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      verify_certificate: {
-        Args: { _code: string }
-        Returns: {
-          display_name: string
-          issued_at: string
-          learned_techniques: string[]
-          specialty: string
-          verification_code: string
-        }[]
-      }
+      [_ in never]: never
     }
     Enums: {
       plan_type: "gratuito" | "premium"
