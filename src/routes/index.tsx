@@ -72,7 +72,7 @@ function Landing() {
       <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
         <div className="flex items-center gap-2">
           <Marca size={40} eager />
-          <span className="font-display text-lg font-800 font-bold text-foreground">
+          <span className="font-display text-lg font-bold text-foreground">
             Superlimpi<span className="text-primary">.app</span>
           </span>
         </div>
