@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatMoney } from "@/lib/superlimpi";
 import { toast } from "sonner";
-import { AlertTriangle, Minus, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, BriefcaseBusiness, Minus, Plus, Trash2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/gastos")({
   head: () => ({
@@ -21,6 +21,8 @@ export const Route = createFileRoute("/_authenticated/gastos")({
       },
       { property: "og:title", content: "Gastos e insumos — Superlimpi.app" },
       { property: "og:description", content: "Controlá qué tenés y cuánto gastás en limpieza." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Gastos,
@@ -135,6 +137,8 @@ function Gastos() {
           <p className="text-xs text-muted-foreground">Total acumulado</p>
         </div>
       </div>
+
+      <Button asChild variant="secondary" className="w-full"><Link to="/negocio"><BriefcaseBusiness className="size-4" /> Presupuestos, ingresos y balance</Link></Button>
 
       <Tabs defaultValue="inventario">
         <TabsList className="grid w-full grid-cols-2">

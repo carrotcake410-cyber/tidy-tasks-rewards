@@ -20,14 +20,16 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Organizá la limpieza de tu hogar, oficina, comercio u hotel: ambientes, checklist, cronómetro, gastos de insumos, curso con certificado y recompensas.",
+          "Organizá gratis tu limpieza o pasá a Premium para certificarte y emprender con Superlimpi.app.",
       },
       { property: "og:title", content: "Superlimpi.app — Limpieza con Superpoderes" },
       {
         property: "og:description",
         content:
-          "Tareas, tiempos, gastos, curso y premios en una sola app. Creá tu cuenta gratis.",
+          "Gratuito para organizarse. Premium para certificarse y emprender.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Landing,
@@ -57,7 +59,7 @@ const FUNCIONES = [
   {
     icon: GraduationCap,
     titulo: "Curso en 5 módulos",
-    texto: "Técnicas profesionales y certificado al terminar.",
+    texto: "Dos módulos gratis; curso completo y certificado verificable con Premium.",
   },
   {
     icon: Trophy,
@@ -94,8 +96,7 @@ function Landing() {
             por fin bajo control
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-primary-foreground/85">
-            Ambientes, tareas, tiempos, gastos y recompensas en una sola app pensada para el día
-            a día.
+             Gratuito para organizarse. Premium para certificarse y emprender.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="bg-rojo text-rojo-foreground hover:bg-rojo/90">
@@ -132,18 +133,17 @@ function Landing() {
         <div className="tarjeta overflow-hidden">
           <div className="onda px-6 py-5 text-primary-foreground">
             <p className="flex items-center gap-2 font-display text-lg font-bold">
-              <Music className="size-5" /> Superlimpi Premium
+              <Music className="size-5" /> Superlimpi.app Premium
             </p>
             <p className="text-sm text-primary-foreground/85">
-              Música para limpiar, consejos de experto, widget de tareas del día y recompensas
-              editables.
+              Curso completo, técnicas, certificado verificable, herramientas de negocio y música continua.
             </p>
           </div>
           <div className="grid gap-4 p-6 sm:grid-cols-2">
             <div>
-              <h3 className="font-display font-bold">Curso incluido</h3>
+              <h3 className="font-display font-bold">Premium para emprender</h3>
               <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-                {MODULOS_CURSO.map((m) => (
+                {MODULOS_CURSO.slice(0, 5).map((m) => (
                   <li key={m.numero}>
                     {m.numero}. {m.titulo}
                   </li>
@@ -153,7 +153,7 @@ function Landing() {
             <div className="rounded-xl bg-verde-soft p-4">
               <h3 className="font-display font-bold text-foreground">Plan Gratuito</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Espacios, tareas, cronómetro, gastos y curso. Sin costo y para siempre.
+                 Espacios, tareas, cronómetro, gastos y los primeros 2 módulos. Sin certificado.
               </p>
               <Button asChild className="mt-4 w-full">
                 <Link to="/auth">Empezar ahora</Link>

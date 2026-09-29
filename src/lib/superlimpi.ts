@@ -80,13 +80,6 @@ export const CONSEJOS_PREMIUM = [
   "Guardá un kit chico por ambiente y vas a limpiar el doble de rápido.",
 ];
 
-export const MUSICA_PREMIUM = [
-  { nombre: "Turbo Limpieza", bpm: 128, duracion: "45 min", color: "bg-primary" },
-  { nombre: "Mañana Fresca", bpm: 104, duracion: "30 min", color: "bg-verde" },
-  { nombre: "Modo Héroe", bpm: 140, duracion: "25 min", color: "bg-rojo" },
-  { nombre: "Calma y Orden", bpm: 88, duracion: "60 min", color: "bg-accent" },
-];
-
 export function formatMinutes(min: number | null | undefined) {
   if (min == null) return "—";
   if (min < 60) return `${min} min`;

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useAddPoints, useRooms, useTasks } from "@/hooks/useSuperlimpi";
+import { useAddPoints, useProfile, useRooms, useTasks } from "@/hooks/useSuperlimpi";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/select";
 import { formatMinutes } from "@/lib/superlimpi";
 import { toast } from "sonner";
-import { Pause, Play, RotateCcw, Save } from "lucide-react";
+import { BarChart3, Crown, Pause, Play, RotateCcw, Save, TrendingDown } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/tiempo")({
   head: () => ({
@@ -26,6 +26,8 @@ export const Route = createFileRoute("/_authenticated/tiempo")({
       },
       { property: "og:title", content: "Tiempo — Superlimpi.app" },
       { property: "og:description", content: "Medí cuánto tardás de verdad en cada tarea." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Tiempo,
@@ -43,6 +45,8 @@ function Tiempo() {
   const { data: tasks = [] } = useTasks();
   const { data: rooms = [] } = useRooms();
   const addPoints = useAddPoints();
+  const { data: profile } = useProfile();
+  const premium = profile?.plan === "premium";
   const [taskId, setTaskId] = useState("");
   const [segundos, setSegundos] = useState(0);
   const [corriendo, setCorriendo] = useState(false);
@@ -62,6 +66,8 @@ function Tiempo() {
   const medidas = tasks.filter((t) => t.actual_minutes != null);
   const totalEst = medidas.reduce((a, t) => a + t.estimated_minutes, 0);
   const totalReal = medidas.reduce((a, t) => a + (t.actual_minutes ?? 0), 0);
+  const diferencia = totalReal - totalEst;
+  const precision = totalEst > 0 ? Math.max(0, Math.round(100 - Math.abs(diferencia / totalEst) * 100)) : 0;
 
   const guardar = useMutation({
     mutationFn: async () => {
@@ -196,6 +202,11 @@ function Tiempo() {
           </>
         )}
       </div>
+
+      <section className="tarjeta p-5">
+        <h2 className="flex items-center gap-2 font-display font-bold"><BarChart3 className="size-5 text-primary" /> Análisis de tiempo <span className="rounded bg-oro px-2 py-0.5 text-[10px] font-bold text-oro-foreground">PREMIUM</span></h2>
+        {premium ? <div className="mt-4 grid grid-cols-3 gap-3 text-center"><div className="rounded-lg bg-primary-soft p-3"><p className="font-display text-lg font-bold text-primary">{precision}%</p><p className="text-xs text-muted-foreground">Precisión</p></div><div className="rounded-lg bg-verde-soft p-3"><p className="font-display text-lg font-bold text-verde">{medidas.length}</p><p className="text-xs text-muted-foreground">Mediciones</p></div><div className="rounded-lg bg-rojo-soft p-3"><p className="font-display text-lg font-bold text-rojo">{diferencia > 0 ? "+" : ""}{diferencia} min</p><p className="text-xs text-muted-foreground">Desvío</p></div><p className="col-span-3 flex items-center gap-2 text-left text-sm text-muted-foreground"><TrendingDown className="size-4 text-verde" /> Usá estas métricas para ajustar tus próximos presupuestos.</p></div> : <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Crown className="size-4 text-oro" /> Premium transforma tus mediciones en indicadores de rendimiento.</p>}
+      </section>
     </div>
   );
 }

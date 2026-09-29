@@ -124,7 +124,7 @@ function Inicio() {
             <p className="font-display font-bold">Desbloqueá Premium</p>
           </div>
           <div className="p-5 text-sm text-muted-foreground">
-            Música para limpiar, consejos diarios, widget de tareas y recompensas editables.
+            Certificación, banco de técnicas, herramientas para emprender, música y widget.
             <Button asChild className="mt-4 w-full">
               <Link to="/planes">Ver planes</Link>
             </Button>
@@ -152,7 +152,7 @@ function Inicio() {
         <Link to="/curso" className="tarjeta p-5 transition-shadow hover:sombra-flotante">
           <p className="font-display font-bold">Curso</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {modulosHechos}/{MODULOS_CURSO.length} módulos completados.
+            {modulosHechos}/{esPremium ? MODULOS_CURSO.length : 2} módulos disponibles completados.
           </p>
         </Link>
         <Link to="/recompensas" className="tarjeta p-5 transition-shadow hover:sombra-flotante">
