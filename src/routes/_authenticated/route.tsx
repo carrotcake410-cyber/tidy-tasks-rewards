@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Marca } from "@/components/Marca";
 import { Button } from "@/components/ui/button";
 import { useProfile } from "@/hooks/useSuperlimpi";
+import { AudioPlayerProvider } from "@/components/AudioPlayer";
 import {
   Home,
   LayoutGrid,
@@ -15,6 +16,7 @@ import {
   Crown,
   LogOut,
   Star,
+  Library,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -34,6 +36,7 @@ const NAV = [
   { to: "/tiempo", label: "Tiempo", icon: Timer },
   { to: "/gastos", label: "Gastos", icon: Receipt },
   { to: "/curso", label: "Curso", icon: GraduationCap },
+  { to: "/banco", label: "Técnicas", icon: Library },
   { to: "/recompensas", label: "Premios", icon: Trophy },
   { to: "/planes", label: "Planes", icon: Crown },
 ] as const;
@@ -51,6 +54,7 @@ function AppLayout() {
   }
 
   return (
+    <AudioPlayerProvider>
     <div className="min-h-screen bg-background pb-24">
       <header className="onda sticky top-0 z-20 text-primary-foreground sombra-suave">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
@@ -58,7 +62,7 @@ function AppLayout() {
             <span className="flex size-9 items-center justify-center rounded-xl bg-background/90">
               <Marca size={26} />
             </span>
-            <span className="font-display text-base font-bold">Superlimpi</span>
+            <span className="font-display text-base font-bold">Superlimpi.app</span>
           </Link>
           <div className="ml-auto flex items-center gap-2">
             <span className="flex items-center gap-1 rounded-full bg-background/20 px-3 py-1 text-sm font-semibold">
@@ -103,5 +107,6 @@ function AppLayout() {
         </div>
       </nav>
     </div>
+    </AudioPlayerProvider>
   );
 }

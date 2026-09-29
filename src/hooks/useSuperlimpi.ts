@@ -178,3 +178,45 @@ export function useRedemptions() {
     },
   });
 }
+
+export function useBudgets() {
+  return useQuery({
+    queryKey: ["budgets"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("budgets")
+        .select("id, client_name, service_name, amount, status, created_at")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
+export function useIncomeEntries() {
+  return useQuery({
+    queryKey: ["income_entries"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("income_entries")
+        .select("id, concept, amount, received_at")
+        .order("received_at", { ascending: false });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
+export function useCertificate() {
+  return useQuery({
+    queryKey: ["certificate"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("certificates")
+        .select("id, display_name, specialty, verification_code, learned_techniques, issued_at")
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
