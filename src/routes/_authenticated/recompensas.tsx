@@ -25,6 +25,8 @@ export const Route = createFileRoute("/_authenticated/recompensas")({
       },
       { property: "og:title", content: "Recompensas — Superlimpi.app" },
       { property: "og:description", content: "Tus puntos, tus premios." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Recompensas,

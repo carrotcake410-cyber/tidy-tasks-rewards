@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/espacio/$spaceId")({
       { name: "description", content: "Agregá, renombrá o quitá los ambientes de tu espacio." },
       { property: "og:title", content: "Editar ambientes — Superlimpi.app" },
       { property: "og:description", content: "Personalizá los ambientes de cada espacio." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: EditarEspacio,

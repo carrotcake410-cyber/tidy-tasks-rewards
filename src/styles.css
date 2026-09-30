@@ -204,3 +204,20 @@
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-suave);
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .certificado,
+  .certificado * {
+    visibility: visible;
+  }
+
+  .certificado {
+    position: fixed;
+    inset: 1cm;
+    box-shadow: none;
+  }
+}

@@ -25,6 +25,8 @@ export const Route = createFileRoute("/_authenticated/inicio")({
       { name: "description", content: "Tu resumen del día: tareas, tiempos, gastos y puntos." },
       { property: "og:title", content: "Inicio — Superlimpi.app" },
       { property: "og:description", content: "Tu resumen del día en Superlimpi.app." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Inicio,

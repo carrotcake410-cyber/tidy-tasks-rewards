@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAddPoints, useCertificate, useCourseProgress, useProfile } from "@/hooks/useSuperlimpi";
 import { Button } from "@/components/ui/button";
@@ -39,6 +39,11 @@ function Curso() {
   const [nombre, setNombre] = useState(certificate?.display_name ?? profile?.full_name ?? "");
   const [especialidad, setEspecialidad] = useState(certificate?.specialty ?? "Limpieza Profesional");
   const tecnicas = TECNICAS.map((item) => `${item.tema}: ${item.titulo}`);
+
+  useEffect(() => {
+    setNombre(certificate?.display_name ?? profile?.full_name ?? "");
+    setEspecialidad(certificate?.specialty ?? "Limpieza Profesional");
+  }, [certificate, profile?.full_name]);
 
   const completar = useMutation({ mutationFn: async (modulo: number) => {
     const { data } = await supabase.auth.getUser(); const uid = data.user?.id; if (!uid) throw new Error("Sin sesión");

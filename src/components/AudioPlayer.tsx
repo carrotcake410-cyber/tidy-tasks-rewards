@@ -44,7 +44,9 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     const onEnded = () => {
       setCurrent((active) => {
         const next = active == null ? 0 : (active + 1) % PISTAS.length;
-        audio.src = PISTAS[next].src;
+        const track = PISTAS[next];
+        if (!track) return active;
+        audio.src = track.src;
         void audio.play();
         return next;
       });
@@ -63,8 +65,9 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 
   const play = (index: number) => {
     const audio = audioRef.current;
-    if (!audio) return;
-    if (current !== index) audio.src = PISTAS[index].src;
+    const track = PISTAS[index];
+    if (!audio || !track) return;
+    if (current !== index) audio.src = track.src;
     setCurrent(index);
     void audio.play();
   };
@@ -90,13 +93,13 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       value={{ current, playing, play, toggle, next: () => move(1), previous: () => move(-1), close }}
     >
       {children}
-      {current != null && (
+      {current != null && PISTAS[current] && (
         <div className="fixed inset-x-3 bottom-20 z-30 mx-auto flex max-w-xl items-center gap-2 rounded-lg border bg-card/95 p-2.5 shadow-lg backdrop-blur">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
             <Volume2 className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold">{PISTAS[current].nombre}</p>
+            <p className="truncate text-sm font-bold">{PISTAS[current]?.nombre}</p>
             <p className="text-xs text-muted-foreground">{playing ? "Reproduciendo en toda la app" : "En pausa"}</p>
           </div>
           <Button size="icon" variant="ghost" aria-label="Pista anterior" onClick={() => move(-1)}><SkipBack className="size-4" /></Button>

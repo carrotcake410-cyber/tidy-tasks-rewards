@@ -20,6 +20,8 @@ export const Route = createFileRoute("/_authenticated/espacios")({
       },
       { property: "og:title", content: "Espacios — Superlimpi.app" },
       { property: "og:description", content: "Organizá hogar, oficina, comercio u hotel." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Espacios,
