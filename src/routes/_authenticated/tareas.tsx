@@ -28,6 +28,8 @@ export const Route = createFileRoute("/_authenticated/tareas")({
       },
       { property: "og:title", content: "Tareas — Superlimpi.app" },
       { property: "og:description", content: "Checklist de limpieza con puntos por tarea." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Tareas,
