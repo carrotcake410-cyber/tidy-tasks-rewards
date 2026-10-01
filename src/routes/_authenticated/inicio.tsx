@@ -126,7 +126,7 @@ function Inicio() {
             <p className="font-display font-bold">Desbloqueá Premium</p>
           </div>
           <div className="p-5 text-sm text-muted-foreground">
-            Certificación, banco de técnicas, herramientas para emprender, música y widget.
+            Certificación verificable, plantillas, herramientas para emprender, música, widget y soporte prioritario.
             <Button asChild className="mt-4 w-full">
               <Link to="/planes">Ver planes</Link>
             </Button>
@@ -159,10 +159,10 @@ function Inicio() {
         </Link>
         <Link to="/recompensas" className="tarjeta p-5 transition-shadow hover:sombra-flotante">
           <p className="flex items-center gap-2 font-display font-bold">
-            <Sparkles className="size-4 text-oro" /> Puntos
+            <Sparkles className="size-4 text-rojo" /> Puntos
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Tenés {profile?.points ?? 0} puntos para canjear.
+            {esPremium ? `Tenés ${profile?.points ?? 0} puntos para canjear.` : "Las recompensas personalizadas son exclusivas de Premium."}
           </p>
         </Link>
       </div>

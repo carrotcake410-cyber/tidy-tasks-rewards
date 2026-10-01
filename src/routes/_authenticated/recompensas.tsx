@@ -138,7 +138,7 @@ function Recompensas() {
           if (titulo.trim()) crear.mutate();
         }}
       >
-        <p className="font-display font-bold">Crear un premio</p>
+        <div className="flex items-center justify-between gap-3"><p className="font-display font-bold">Crear un premio</p>{!esPremium && <span className="rounded bg-rojo-soft px-2 py-1 text-xs font-bold text-rojo">PREMIUM</span>}</div>
         <div className="space-y-2">
           <Label htmlFor="t">¿Con qué te querés premiar?</Label>
           <Input
@@ -147,6 +147,7 @@ function Recompensas() {
             onChange={(e) => setTitulo(e.target.value)}
             placeholder="Una tarde de café y serie"
             required
+            disabled={!esPremium}
           />
         </div>
         <div className="space-y-2">
@@ -157,11 +158,13 @@ function Recompensas() {
             min={1}
             value={costo}
             onChange={(e) => setCosto(e.target.value)}
+            disabled={!esPremium}
           />
         </div>
-        <Button type="submit" className="w-full">
+        <Button type="submit" className="w-full" disabled={!esPremium || crear.isPending}>
           <Gift className="size-4" /> Agregar premio
         </Button>
+        {!esPremium && <p className="text-sm text-muted-foreground">Las recompensas personalizadas son exclusivas del Plan Premium.</p>}
       </form>
 
       <section className="space-y-2">
@@ -244,7 +247,7 @@ function Recompensas() {
         })}
         {!esPremium && rewards.length > 0 && (
           <div className="tarjeta flex items-center gap-3 p-4 text-sm text-muted-foreground">
-            <Crown className="size-4 text-oro" />
+            <Crown className="size-4 text-rojo" />
             <span className="flex-1">Editá y borrá premios con Premium.</span>
             <Button asChild size="sm" variant="secondary">
               <Link to="/planes">Ver planes</Link>

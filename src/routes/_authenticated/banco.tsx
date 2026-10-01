@@ -33,16 +33,19 @@ const RECURSOS = [
   { nombre: "Plantilla de presupuesto", href: "/materiales/plantilla-presupuesto.pdf" },
 ];
 
+const PLANTILLAS = ["Hogar", "Oficina", "Hotel", "Comercio"];
+
 function Banco() {
   const { data: profile } = useProfile();
   const premium = profile?.plan === "premium";
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => TECNICAS.filter((item) => `${item.tema} ${item.titulo} ${item.texto}`.toLowerCase().includes(query.toLowerCase())), [query]);
-  if (!premium) return <div className="space-y-5"><div><h1 className="font-display text-2xl font-bold">Banco de técnicas y trucos</h1><p className="text-sm text-muted-foreground">Formación aplicada para trabajar con método profesional.</p></div><div className="tarjeta p-6 text-center"><Crown className="mx-auto size-10 text-oro" /><h2 className="mt-3 font-display text-xl font-bold">Contenido exclusivo Premium</h2><p className="mt-2 text-sm text-muted-foreground">Activá Premium para acceder a técnicas organizadas por tema, PDFs y plantillas profesionales.</p><Button asChild className="mt-5"><Link to="/planes">Ver Premium</Link></Button></div></div>;
+  if (!premium) return <div className="space-y-5"><div><h1 className="font-display text-2xl font-bold">Banco de técnicas y trucos</h1><p className="text-sm text-muted-foreground">Formación aplicada para trabajar con método profesional.</p></div><div className="tarjeta p-6 text-center"><Crown className="mx-auto size-10 text-rojo" /><h2 className="mt-3 font-display text-xl font-bold">Contenido exclusivo Premium</h2><p className="mt-2 text-sm text-muted-foreground">Activá Premium para acceder a técnicas organizadas por tema, PDFs y plantillas profesionales.</p><Button asChild className="mt-5"><Link to="/planes">Ver Premium</Link></Button></div></div>;
   return <div className="space-y-5">
     <div><h1 className="font-display text-2xl font-bold">Banco de técnicas y trucos</h1><p className="text-sm text-muted-foreground">Aprendé por tema y enriquecé tu certificado.</p></div>
     <div className="relative"><Search className="absolute left-3 top-3 size-4 text-muted-foreground" /><Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar técnica o tema" className="pl-9" /></div>
     <div className="grid gap-3 sm:grid-cols-2">{filtered.map((item) => <article key={item.titulo} className="tarjeta p-4"><span className="text-xs font-bold text-primary">{item.tema.toUpperCase()}</span><h2 className="mt-1 font-display font-bold">{item.titulo}</h2><p className="mt-1 text-sm text-muted-foreground">{item.texto}</p><p className="mt-3 flex items-center gap-1 text-xs font-semibold text-verde"><Check className="size-3.5" /> Incluida en tu formación</p></article>)}</div>
+    <section><h2 className="font-display text-lg font-bold">Plantillas por tipo de espacio</h2><div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{PLANTILLAS.map((item) => <div key={item} className="rounded-lg border bg-primary-soft p-3 text-center text-sm font-bold text-primary">{item}</div>)}</div></section>
     <section><h2 className="flex items-center gap-2 font-display text-lg font-bold"><BookOpen className="size-5 text-primary" /> Materiales y plantillas</h2><div className="mt-3 grid gap-3">{RECURSOS.map((item) => <a key={item.href} href={item.href} download className="tarjeta flex items-center gap-3 p-4"><Download className="size-5 text-verde" /><span className="flex-1 font-semibold">{item.nombre}</span><span className="text-xs text-muted-foreground">PDF</span></a>)}</div></section>
   </div>;
 }

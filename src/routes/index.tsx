@@ -39,7 +39,7 @@ const FUNCIONES = [
   {
     icon: Home,
     titulo: "Tus espacios",
-    texto: "Hogar, oficina, comercio u hotel. Editá los ambientes de cada uno.",
+    texto: "Plantillas para hogar, oficina, hotel y comercio, con ambientes editables.",
   },
   {
     icon: ListChecks,
@@ -54,7 +54,7 @@ const FUNCIONES = [
   {
     icon: Receipt,
     titulo: "Gastos e insumos",
-    texto: "Inventario de productos y registro de compras con totales del mes.",
+    texto: "Inventario básico de artículos de limpieza y control de compras.",
   },
   {
     icon: GraduationCap,
@@ -64,7 +64,7 @@ const FUNCIONES = [
   {
     icon: Trophy,
     titulo: "Puntos y premios",
-    texto: "Ganás puntos por tarea y vos elegís los premios que querés canjear.",
+    texto: "Premium permite crear, editar y canjear recompensas personalizadas.",
   },
 ];
 
@@ -136,7 +136,7 @@ function Landing() {
               <Music className="size-5" /> Superlimpi.app Premium
             </p>
             <p className="text-sm text-primary-foreground/85">
-              Curso completo, técnicas, certificado verificable, herramientas de negocio y música continua.
+              Certificado verificable, cuatro plantillas, gestión de clientes, música continua, widget y soporte prioritario.
             </p>
           </div>
           <div className="grid gap-4 p-6 sm:grid-cols-2">
@@ -153,7 +153,7 @@ function Landing() {
             <div className="rounded-xl bg-verde-soft p-4">
               <h3 className="font-display font-bold text-foreground">Plan Gratuito</h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                 Espacios, tareas, cronómetro, gastos y los primeros 2 módulos. Sin certificado.
+                 Espacios, checklist, cronómetro, inventario básico y los primeros 2 módulos. Sin certificación, música, widget ni recompensas personalizadas.
               </p>
               <Button asChild className="mt-4 w-full">
                 <Link to="/auth">Empezar ahora</Link>
