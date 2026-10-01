@@ -39,8 +39,6 @@
   --color-rojo: var(--rojo);
   --color-rojo-foreground: var(--rojo-foreground);
   --color-rojo-soft: var(--rojo-soft);
-  --color-oro: var(--oro);
-  --color-oro-foreground: var(--oro-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -87,8 +85,6 @@
   --rojo: oklch(0.58 0.2 25);
   --rojo-foreground: oklch(0.99 0.01 25);
   --rojo-soft: oklch(0.95 0.04 25);
-  --oro: oklch(0.8 0.15 85);
-  --oro-foreground: oklch(0.3 0.07 85);
   --destructive: oklch(0.58 0.2 25);
   --destructive-foreground: oklch(0.99 0.01 25);
   --border: oklch(0.9 0.018 235);
@@ -97,8 +93,8 @@
   --chart-1: oklch(0.52 0.16 253);
   --chart-2: oklch(0.63 0.14 168);
   --chart-3: oklch(0.58 0.2 25);
-  --chart-4: oklch(0.8 0.15 85);
-  --chart-5: oklch(0.7 0.1 210);
+  --chart-4: oklch(0.66 0.15 168);
+  --chart-5: oklch(0.48 0.15 240);
   --sidebar: oklch(0.99 0.005 230);
   --sidebar-foreground: oklch(0.24 0.045 255);
   --sidebar-primary: oklch(0.52 0.16 253);
@@ -146,8 +142,6 @@
   --rojo: oklch(0.66 0.18 25);
   --rojo-foreground: oklch(0.99 0.01 25);
   --rojo-soft: oklch(0.34 0.08 25);
-  --oro: oklch(0.82 0.14 85);
-  --oro-foreground: oklch(0.24 0.06 85);
   --destructive: oklch(0.66 0.18 25);
   --destructive-foreground: oklch(0.99 0.01 25);
   --border: oklch(1 0 0 / 12%);
