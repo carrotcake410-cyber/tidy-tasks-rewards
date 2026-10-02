@@ -1,4 +1,10 @@
 # Roadmap
+- [ ] Incorporar modos Personal y Gestión con Administrador y Ejecutor
+- [ ] Añadir asignaciones, plazos, estados en tiempo real e historial por persona y fecha
+- [ ] Replantear certificado por competencias y horas prácticas
+- [ ] Añadir costos por servicio, productividad y PDFs operativos
+- [ ] Ajustar música a cuatro playlists complementarias activables
+- [ ] Separar recompensas personales de reportes formales de gestión
 - [x] Unificar la marca y comunicación de planes
 - [x] Aplicar límites del curso y certificado Premium verificable
 - [x] Crear banco de técnicas, PDFs y plantillas
