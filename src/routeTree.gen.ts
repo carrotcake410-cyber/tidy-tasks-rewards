@@ -18,7 +18,6 @@ import { Route as AuthenticatedCursoRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedEspaciosRouteImport } from './routes/_authenticated/espacios'
 import { Route as AuthenticatedGastosRouteImport } from './routes/_authenticated/gastos'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
-import { Route as AuthenticatedNegocioRouteImport } from './routes/_authenticated/negocio'
 import { Route as AuthenticatedPlanesRouteImport } from './routes/_authenticated/planes'
 import { Route as AuthenticatedRecompensasRouteImport } from './routes/_authenticated/recompensas'
 import { Route as AuthenticatedTareasRouteImport } from './routes/_authenticated/tareas'
@@ -69,11 +68,6 @@ const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedNegocioRoute = AuthenticatedNegocioRouteImport.update({
-  id: '/negocio',
-  path: '/negocio',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedPlanesRoute = AuthenticatedPlanesRouteImport.update({
   id: '/planes',
   path: '/planes',
@@ -111,7 +105,6 @@ export interface FileRoutesByFullPath {
   '/espacios': typeof AuthenticatedEspaciosRoute
   '/gastos': typeof AuthenticatedGastosRoute
   '/inicio': typeof AuthenticatedInicioRoute
-  '/negocio': typeof AuthenticatedNegocioRoute
   '/planes': typeof AuthenticatedPlanesRoute
   '/recompensas': typeof AuthenticatedRecompensasRoute
   '/tareas': typeof AuthenticatedTareasRoute
@@ -127,7 +120,6 @@ export interface FileRoutesByTo {
   '/espacios': typeof AuthenticatedEspaciosRoute
   '/gastos': typeof AuthenticatedGastosRoute
   '/inicio': typeof AuthenticatedInicioRoute
-  '/negocio': typeof AuthenticatedNegocioRoute
   '/planes': typeof AuthenticatedPlanesRoute
   '/recompensas': typeof AuthenticatedRecompensasRoute
   '/tareas': typeof AuthenticatedTareasRoute
@@ -145,7 +137,6 @@ export interface FileRoutesById {
   '/_authenticated/espacios': typeof AuthenticatedEspaciosRoute
   '/_authenticated/gastos': typeof AuthenticatedGastosRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
-  '/_authenticated/negocio': typeof AuthenticatedNegocioRoute
   '/_authenticated/planes': typeof AuthenticatedPlanesRoute
   '/_authenticated/recompensas': typeof AuthenticatedRecompensasRoute
   '/_authenticated/tareas': typeof AuthenticatedTareasRoute
@@ -163,7 +154,6 @@ export interface FileRouteTypes {
     | '/espacios'
     | '/gastos'
     | '/inicio'
-    | '/negocio'
     | '/planes'
     | '/recompensas'
     | '/tareas'
@@ -179,7 +169,6 @@ export interface FileRouteTypes {
     | '/espacios'
     | '/gastos'
     | '/inicio'
-    | '/negocio'
     | '/planes'
     | '/recompensas'
     | '/tareas'
@@ -196,7 +185,6 @@ export interface FileRouteTypes {
     | '/_authenticated/espacios'
     | '/_authenticated/gastos'
     | '/_authenticated/inicio'
-    | '/_authenticated/negocio'
     | '/_authenticated/planes'
     | '/_authenticated/recompensas'
     | '/_authenticated/tareas'
@@ -276,13 +264,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/negocio': {
-      id: '/_authenticated/negocio'
-      path: '/negocio'
-      fullPath: '/negocio'
-      preLoaderRoute: typeof AuthenticatedNegocioRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/planes': {
       id: '/_authenticated/planes'
       path: '/planes'
@@ -327,7 +308,6 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEspaciosRoute: typeof AuthenticatedEspaciosRoute
   AuthenticatedGastosRoute: typeof AuthenticatedGastosRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
-  AuthenticatedNegocioRoute: typeof AuthenticatedNegocioRoute
   AuthenticatedPlanesRoute: typeof AuthenticatedPlanesRoute
   AuthenticatedRecompensasRoute: typeof AuthenticatedRecompensasRoute
   AuthenticatedTareasRoute: typeof AuthenticatedTareasRoute
@@ -341,7 +321,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEspaciosRoute: AuthenticatedEspaciosRoute,
   AuthenticatedGastosRoute: AuthenticatedGastosRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
-  AuthenticatedNegocioRoute: AuthenticatedNegocioRoute,
   AuthenticatedPlanesRoute: AuthenticatedPlanesRoute,
   AuthenticatedRecompensasRoute: AuthenticatedRecompensasRoute,
   AuthenticatedTareasRoute: AuthenticatedTareasRoute,
