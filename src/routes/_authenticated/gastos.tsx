@@ -257,7 +257,7 @@ function Gastos() {
                 id="p"
                 value={producto}
                 onChange={(e) => setProducto(e.target.value)}
-                placeholder="Lavandina 2 L"
+                placeholder="Blanqueador 2 L"
                 required
               />
             </div>
