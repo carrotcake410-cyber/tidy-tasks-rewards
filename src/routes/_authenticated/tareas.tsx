@@ -44,6 +44,7 @@ function Tareas() {
   const [titulo, setTitulo] = useState("");
   const [roomId, setRoomId] = useState<string>("");
   const [estimado, setEstimado] = useState("15");
+  const [recordatorio, setRecordatorio] = useState("");
 
   const nombreAmbiente = (id: string | null) => {
     const room = rooms.find((r) => r.id === id);
@@ -60,11 +61,13 @@ function Tareas() {
         title: titulo.trim(),
         room_id: roomId || null,
         estimated_minutes: Math.max(1, Number(estimado) || 15),
+        reminder_at: recordatorio ? new Date(recordatorio).toISOString() : null,
       });
       if (error) throw error;
     },
     onSuccess: () => {
       setTitulo("");
+      setRecordatorio("");
       qc.invalidateQueries({ queryKey: ["tasks"] });
     },
     onError: () => toast.error("No pudimos crear la tarea."),
@@ -83,7 +86,7 @@ function Tareas() {
     },
     onSuccess: (completed) => {
       qc.invalidateQueries({ queryKey: ["tasks"] });
-      if (completed) toast.success("¡Tarea completada! Sumaste puntos ⭐");
+      if (completed) toast.success("¡Excelente trabajo! Tu espacio quedó más limpio y ordenado.");
     },
   });
 
@@ -133,7 +136,7 @@ function Tareas() {
             required
           />
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
           <div className="space-y-2">
             <Label>Ambiente</Label>
             <Select value={roomId} onValueChange={setRoomId}>
@@ -158,6 +161,10 @@ function Tareas() {
               value={estimado}
               onChange={(e) => setEstimado(e.target.value)}
             />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="recordatorio">Recordatorio</Label>
+            <Input id="recordatorio" type="datetime-local" value={recordatorio} onChange={(e) => setRecordatorio(e.target.value)} />
           </div>
         </div>
         <Button type="submit" className="w-full" disabled={crear.isPending}>
@@ -185,6 +192,7 @@ function Tareas() {
               <p className="truncate font-semibold">{t.title}</p>
               <p className="text-xs text-muted-foreground">
                 {nombreAmbiente(t.room_id)} · estimado {formatMinutes(t.estimated_minutes)}
+                {t.reminder_at ? ` · aviso ${new Date(t.reminder_at).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })}` : ""}
               </p>
             </div>
             <Button

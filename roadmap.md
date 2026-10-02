@@ -1,12 +1,12 @@
 # Roadmap
-- [ ] Aplicar el documento cargado como única definición de planes y alcance
-- [ ] Mantener la versión gratuita útil con hogar, tiempos, recordatorios, gastos y consejo diario
-- [ ] Presentar Premium como desbloqueo completo con cuatro tipos de espacio
-- [ ] Mostrar solamente “Versión Profesional · Próximamente” sin funciones de equipo
-- [ ] Verificar marca, paleta azul/verde/rojo y experiencia móvil
+- [x] Aplicar el documento cargado como única definición de planes y alcance
+- [x] Mantener la versión gratuita útil con hogar, tiempos, recordatorios, gastos y consejo diario
+- [x] Presentar Premium como desbloqueo completo con cuatro tipos de espacio
+- [x] Mostrar solamente “Versión Profesional · Próximamente” sin funciones de equipo
+- [x] Verificar marca, paleta azul/verde/rojo y experiencia móvil
 - [x] Unificar la marca y comunicación de planes
 - [x] Aplicar límites del curso y certificado Premium verificable
 - [x] Crear banco de técnicas, PDFs y plantillas
-- [x] Añadir análisis de tiempo, presupuestos e ingresos
+- [x] Mantener gastos e historial Premium dentro del alcance actual
 - [x] Implementar música real y continua
 - [x] Validar experiencia completa y metadatos

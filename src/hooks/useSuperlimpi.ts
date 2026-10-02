@@ -101,7 +101,7 @@ export function useTasks() {
       const { data, error } = await supabase
         .from("tasks")
         .select(
-          "id, title, room_id, estimated_minutes, actual_minutes, points, completed, completed_at, created_at",
+          "id, title, room_id, estimated_minutes, actual_minutes, points, completed, completed_at, reminder_at, created_at",
         )
         .order("created_at", { ascending: false });
       if (error) throw error;

@@ -1,0 +1,2 @@
+DROP POLICY "own entitled progress" ON public.course_progress;
+CREATE POLICY "premium course progress" ON public.course_progress FOR ALL TO authenticated USING (auth.uid() = user_id AND private.is_premium(auth.uid())) WITH CHECK (auth.uid() = user_id AND module_number BETWEEN 1 AND 5 AND private.is_premium(auth.uid()));

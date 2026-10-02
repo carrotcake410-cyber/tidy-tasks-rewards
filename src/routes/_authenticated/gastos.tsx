@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { usePurchases, useSupplies } from "@/hooks/useSuperlimpi";
+import { useProfile, usePurchases, useSupplies } from "@/hooks/useSuperlimpi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -32,6 +32,8 @@ function Gastos() {
   const qc = useQueryClient();
   const { data: supplies = [] } = useSupplies();
   const { data: purchases = [] } = usePurchases();
+  const { data: profile } = useProfile();
+  const premium = profile?.plan === "premium";
 
   const [nombre, setNombre] = useState("");
   const [cantidad, setCantidad] = useState("1");
@@ -131,14 +133,12 @@ function Gastos() {
           <p className="text-xs text-muted-foreground">Este mes</p>
         </div>
         <div className="tarjeta p-4">
-          <p className="font-display text-xl font-bold text-verde">
-            {formatMoney(totalGeneral)}
-          </p>
-          <p className="text-xs text-muted-foreground">Total acumulado</p>
+          <p className="font-display text-xl font-bold text-verde">{premium ? formatMoney(totalGeneral) : "Premium"}</p>
+          <p className="text-xs text-muted-foreground">Historial detallado</p>
         </div>
       </div>
 
-      <Button asChild variant="secondary" className="w-full"><Link to="/negocio"><BriefcaseBusiness className="size-4" /> Presupuestos, ingresos y balance</Link></Button>
+      <Button asChild variant="secondary" className="w-full"><Link to="/planes"><BriefcaseBusiness className="size-4" /> Pasar a Premium — Desbloquear todo</Link></Button>
 
       <Tabs defaultValue="inventario">
         <TabsList className="grid w-full grid-cols-2">
@@ -294,7 +294,7 @@ function Gastos() {
           {purchases.length === 0 && (
             <p className="text-sm text-muted-foreground">Todavía no registraste compras.</p>
           )}
-          {purchases.map((p) => (
+           {(premium ? purchases : purchases.filter((p) => String(p.purchased_at).startsWith(mes))).map((p) => (
             <div key={p.id} className="tarjeta flex items-center gap-2 p-4">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{p.item_name}</p>
