@@ -20,8 +20,10 @@ import { Route as AuthenticatedGastosRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
 import { Route as AuthenticatedPlanesRouteImport } from './routes/_authenticated/planes'
 import { Route as AuthenticatedRecompensasRouteImport } from './routes/_authenticated/recompensas'
+import { Route as AuthenticatedSupervisionRouteImport } from './routes/_authenticated/supervision'
 import { Route as AuthenticatedTareasRouteImport } from './routes/_authenticated/tareas'
 import { Route as AuthenticatedTiempoRouteImport } from './routes/_authenticated/tiempo'
+import { Route as SupervisarTokenRouteImport } from './routes/supervisar.$token'
 import { Route as AuthenticatedEspacioSpaceIdRouteImport } from './routes/_authenticated/espacio.$spaceId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -79,6 +81,12 @@ const AuthenticatedRecompensasRoute =
     path: '/recompensas',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedSupervisionRoute =
+  AuthenticatedSupervisionRouteImport.update({
+    id: '/supervision',
+    path: '/supervision',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedTareasRoute = AuthenticatedTareasRouteImport.update({
   id: '/tareas',
   path: '/tareas',
@@ -88,6 +96,11 @@ const AuthenticatedTiempoRoute = AuthenticatedTiempoRouteImport.update({
   id: '/tiempo',
   path: '/tiempo',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const SupervisarTokenRoute = SupervisarTokenRouteImport.update({
+  id: '/supervisar/$token',
+  path: '/supervisar/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedEspacioSpaceIdRoute =
   AuthenticatedEspacioSpaceIdRouteImport.update({
@@ -107,8 +120,10 @@ export interface FileRoutesByFullPath {
   '/inicio': typeof AuthenticatedInicioRoute
   '/planes': typeof AuthenticatedPlanesRoute
   '/recompensas': typeof AuthenticatedRecompensasRoute
+  '/supervision': typeof AuthenticatedSupervisionRoute
   '/tareas': typeof AuthenticatedTareasRoute
   '/tiempo': typeof AuthenticatedTiempoRoute
+  '/supervisar/$token': typeof SupervisarTokenRoute
   '/espacio/$spaceId': typeof AuthenticatedEspacioSpaceIdRoute
 }
 export interface FileRoutesByTo {
@@ -122,8 +137,10 @@ export interface FileRoutesByTo {
   '/inicio': typeof AuthenticatedInicioRoute
   '/planes': typeof AuthenticatedPlanesRoute
   '/recompensas': typeof AuthenticatedRecompensasRoute
+  '/supervision': typeof AuthenticatedSupervisionRoute
   '/tareas': typeof AuthenticatedTareasRoute
   '/tiempo': typeof AuthenticatedTiempoRoute
+  '/supervisar/$token': typeof SupervisarTokenRoute
   '/espacio/$spaceId': typeof AuthenticatedEspacioSpaceIdRoute
 }
 export interface FileRoutesById {
@@ -139,8 +156,10 @@ export interface FileRoutesById {
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
   '/_authenticated/planes': typeof AuthenticatedPlanesRoute
   '/_authenticated/recompensas': typeof AuthenticatedRecompensasRoute
+  '/_authenticated/supervision': typeof AuthenticatedSupervisionRoute
   '/_authenticated/tareas': typeof AuthenticatedTareasRoute
   '/_authenticated/tiempo': typeof AuthenticatedTiempoRoute
+  '/supervisar/$token': typeof SupervisarTokenRoute
   '/_authenticated/espacio/$spaceId': typeof AuthenticatedEspacioSpaceIdRoute
 }
 export interface FileRouteTypes {
@@ -156,8 +175,10 @@ export interface FileRouteTypes {
     | '/inicio'
     | '/planes'
     | '/recompensas'
+    | '/supervision'
     | '/tareas'
     | '/tiempo'
+    | '/supervisar/$token'
     | '/espacio/$spaceId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -171,8 +192,10 @@ export interface FileRouteTypes {
     | '/inicio'
     | '/planes'
     | '/recompensas'
+    | '/supervision'
     | '/tareas'
     | '/tiempo'
+    | '/supervisar/$token'
     | '/espacio/$spaceId'
   id:
     | '__root__'
@@ -187,8 +210,10 @@ export interface FileRouteTypes {
     | '/_authenticated/inicio'
     | '/_authenticated/planes'
     | '/_authenticated/recompensas'
+    | '/_authenticated/supervision'
     | '/_authenticated/tareas'
     | '/_authenticated/tiempo'
+    | '/supervisar/$token'
     | '/_authenticated/espacio/$spaceId'
   fileRoutesById: FileRoutesById
 }
@@ -197,6 +222,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   VerificarRoute: typeof VerificarRoute
+  SupervisarTokenRoute: typeof SupervisarTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -278,6 +304,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRecompensasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/supervision': {
+      id: '/_authenticated/supervision'
+      path: '/supervision'
+      fullPath: '/supervision'
+      preLoaderRoute: typeof AuthenticatedSupervisionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/tareas': {
       id: '/_authenticated/tareas'
       path: '/tareas'
@@ -291,6 +324,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/tiempo'
       preLoaderRoute: typeof AuthenticatedTiempoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/supervisar/$token': {
+      id: '/supervisar/$token'
+      path: '/supervisar/$token'
+      fullPath: '/supervisar/$token'
+      preLoaderRoute: typeof SupervisarTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/espacio/$spaceId': {
       id: '/_authenticated/espacio/$spaceId'
@@ -310,6 +350,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
   AuthenticatedPlanesRoute: typeof AuthenticatedPlanesRoute
   AuthenticatedRecompensasRoute: typeof AuthenticatedRecompensasRoute
+  AuthenticatedSupervisionRoute: typeof AuthenticatedSupervisionRoute
   AuthenticatedTareasRoute: typeof AuthenticatedTareasRoute
   AuthenticatedTiempoRoute: typeof AuthenticatedTiempoRoute
   AuthenticatedEspacioSpaceIdRoute: typeof AuthenticatedEspacioSpaceIdRoute
@@ -323,6 +364,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
   AuthenticatedPlanesRoute: AuthenticatedPlanesRoute,
   AuthenticatedRecompensasRoute: AuthenticatedRecompensasRoute,
+  AuthenticatedSupervisionRoute: AuthenticatedSupervisionRoute,
   AuthenticatedTareasRoute: AuthenticatedTareasRoute,
   AuthenticatedTiempoRoute: AuthenticatedTiempoRoute,
   AuthenticatedEspacioSpaceIdRoute: AuthenticatedEspacioSpaceIdRoute,
@@ -336,6 +378,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   VerificarRoute: VerificarRoute,
+  SupervisarTokenRoute: SupervisarTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
