@@ -317,6 +317,30 @@ export type Database = {
           },
         ]
       }
+      share_links: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          token: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          token?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          token?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       spaces: {
         Row: {
           created_at: string
