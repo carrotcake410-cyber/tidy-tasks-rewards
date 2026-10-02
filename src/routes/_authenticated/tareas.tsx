@@ -16,6 +16,9 @@ import {
 } from "@/components/ui/select";
 import { formatMinutes } from "@/lib/superlimpi";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { enviarConfirmacionTarea } from "@/lib/avisos.functions";
+import { useIsPremium } from "@/hooks/useSuperlimpi";
 import { Plus, Trash2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/tareas")({
@@ -41,6 +44,8 @@ function Tareas() {
   const { data: rooms = [] } = useRooms();
   const { data: spaces = [] } = useSpaces();
   const addPoints = useAddPoints();
+  const premium = useIsPremium();
+  const confirmar = useServerFn(enviarConfirmacionTarea);
   const [titulo, setTitulo] = useState("");
   const [roomId, setRoomId] = useState<string>("");
   const [estimado, setEstimado] = useState("15");
@@ -82,6 +87,7 @@ function Tareas() {
         .eq("id", task.id);
       if (error) throw error;
       await addPoints.mutateAsync(completed ? task.points : -task.points);
+      if (completed && premium) confirmar({ data: { taskId: task.id } }).catch(() => {});
       return completed;
     },
     onSuccess: (completed) => {

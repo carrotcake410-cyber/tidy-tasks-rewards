@@ -12,5 +12,5 @@
 - [x] Validar experiencia completa y metadatos
 - [x] Supervisión Premium en tiempo real con enlace y avisos en la app
 - [x] Certificado oficial descargable en PDF
-- [ ] Avisos por correo (falta dominio de correo)
+- [x] Confirmación por correo de tareas completadas (envía al verificarse el dominio)
 - [ ] Enlace a tienda externa del curso (falta URL)
