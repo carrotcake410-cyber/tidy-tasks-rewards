@@ -5,7 +5,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useProfile } from "@/hooks/useSuperlimpi";
 import { Button } from "@/components/ui/button";
 import { CONSEJOS_PREMIUM } from "@/lib/superlimpi";
-import { MusicaPremium } from "@/components/MusicaPremium";
 import { toast } from "sonner";
 import { Check, Crown, Lightbulb, Sparkles } from "lucide-react";
 
@@ -64,7 +63,6 @@ function Planes() {
        <section className="tarjeta overflow-hidden"><div className="onda px-5 py-4 text-primary-foreground"><p className="flex items-center gap-2 font-display text-xl font-bold"><Crown className="size-5" /> Plan Premium</p><p className="text-sm text-primary-foreground/85">Todo desbloqueado</p></div><div className="p-5"><ul className="space-y-2 text-sm">{PREMIUM.map((item) => <li key={item} className="flex gap-2"><Sparkles className="mt-0.5 size-4 shrink-0 text-rojo" />{item}</li>)}</ul><Button className="mt-5 w-full bg-rojo text-rojo-foreground hover:bg-rojo/90" disabled={esPremium || cambiar.isPending} onClick={() => cambiar.mutate("premium")}>{esPremium ? "Ya tienes Premium" : "Pasar a Premium — Desbloquear todo"}</Button>{!esPremium && <p className="mt-2 text-center text-xs text-muted-foreground">Se activa sin pago para que puedas probarlo todo.</p>}</div></section>
     </div>
     <p className="rounded-lg border border-primary/30 bg-primary-soft p-4 text-center font-display font-bold text-primary">Versión Profesional · Próximamente</p>
-    <MusicaPremium premium={esPremium} />
     <section className="tarjeta p-5"><h2 className="flex items-center gap-2 font-display text-lg font-bold"><Lightbulb className="size-5 text-rojo" /> Biblioteca experta</h2>{esPremium ? <><p className="mt-3 rounded-lg bg-verde-soft p-4 text-sm">{consejo}</p><Button variant="secondary" className="mt-3 w-full" onClick={() => setConsejo(CONSEJOS_PREMIUM[Math.floor(Math.random() * CONSEJOS_PREMIUM.length)])}>Otro consejo</Button></> : <p className="mt-3 text-sm text-muted-foreground">Tu consejo diario aparece en Inicio. Premium desbloquea toda la <Link to="/banco" className="font-semibold text-primary">biblioteca de técnicas</Link>.</p>}</section>
   </div>;
 }

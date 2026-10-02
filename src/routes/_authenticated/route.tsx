@@ -19,6 +19,7 @@ import {
   Star,
   Library,
   Eye,
+  Music,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -41,6 +42,7 @@ const NAV = [
   { to: "/curso", label: "Curso", icon: GraduationCap },
   { to: "/banco", label: "Técnicas", icon: Library },
   { to: "/recompensas", label: "Premios", icon: Trophy },
+  { to: "/musica", label: "Música", icon: Music, premium: true },
   { to: "/planes", label: "Planes", icon: Crown },
 ] as const;
 
@@ -97,7 +99,7 @@ function AppLayout() {
 
       <nav className="fixed bottom-0 left-0 right-0 z-20 border-t bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl gap-1 overflow-x-auto px-2 py-2">
-          {NAV.map((item) => (
+          {NAV.filter((item) => !("premium" in item) || profile?.plan === "premium").map((item) => (
             <Link
               key={item.to}
               to={item.to}
