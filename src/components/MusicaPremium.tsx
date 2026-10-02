@@ -82,13 +82,13 @@ export function MusicaPremium({ premium }: { premium: boolean }) {
     await player.recargar();
   };
 
-  const header = <div className="flex items-center justify-between"><h2 className="flex items-center gap-2 font-display text-lg font-bold"><Music className="size-5 text-primary" /> Tu música con energía</h2><span className="text-xs text-muted-foreground">Sigue al cambiar de pantalla</span></div>;
+  const header = <div className="flex items-center justify-between"><h2 className="flex items-center gap-2 font-display text-lg font-bold"><Music className="size-5 text-primary" /> Tu música con energía</h2></div>;
 
-  if (!premium) return <section className="space-y-3">{header}<div className="tarjeta p-5 text-sm text-muted-foreground">Exclusivo de Premium: conectá Spotify o YouTube Music, o subí tus propias canciones para limpiar con ritmo.</div></section>;
+  if (!premium) return <section className="space-y-3">{header}<div className="tarjeta p-5 text-center font-display font-bold text-primary">🎵 Activa Premium para limpiar con tu ritmo</div></section>;
 
   return <section className="space-y-3">
     {header}
-    <p className="text-sm text-muted-foreground">Elegí música alegre y dinámica para mantener el ritmo de trabajo.</p>
+    <ul className="space-y-1 rounded-lg bg-primary-soft p-4 text-sm"><li>• <strong>Conectar Spotify / YouTube Music</strong> → tu música, con sus controles</li><li>• <strong>Subir mi música</strong> → suena todo el recorrido dentro de la app</li></ul>
 
     <div className="tarjeta space-y-3 p-5">
       <p className="font-display font-bold">Conectar Spotify o YouTube Music</p>
@@ -96,7 +96,7 @@ export function MusicaPremium({ premium }: { premium: boolean }) {
         <Input placeholder="Pegá el enlace de tu lista o canción" value={enlace} onChange={(e) => setEnlace(e.target.value)} />
         <Button type="submit" disabled={!enlace || agregar.isPending}>Conectar</Button>
       </form>
-      <p className="text-xs text-muted-foreground">Iniciá sesión dentro del reproductor para escuchar con tu cuenta.</p>
+      <p className="text-xs text-muted-foreground">Reproduce desde tu cuenta — usa los controles del servicio para avanzar, pausar y ajustar volumen</p>
       {links.map((l) => { const e = embedDe(l.url); return e && <div key={l.id} className="space-y-1">
         <div className="flex items-center justify-between text-xs font-semibold"><span>{l.service === "spotify" ? "Spotify" : "YouTube Music"}</span><Button size="icon" variant="ghost" aria-label="Quitar lista" onClick={() => quitarLink(l.id)}><Trash2 className="size-4" /></Button></div>
         <iframe title={l.url} src={e.src} className="w-full rounded-lg border-0" height={e.service === "spotify" ? 152 : 220} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
@@ -104,9 +104,9 @@ export function MusicaPremium({ premium }: { premium: boolean }) {
     </div>
 
     <div className="tarjeta space-y-3 p-5">
-      <div className="flex items-center justify-between"><p className="font-display font-bold">Tus archivos de audio</p><Button size="sm" variant="secondary" disabled={subiendo} onClick={() => fileRef.current?.click()}><Upload className="size-4" /> {subiendo ? "Subiendo…" : "Subir"}</Button></div>
+      <div className="flex items-center justify-between"><div><p className="font-display font-bold">Subir mi música</p><p className="text-xs text-muted-foreground">Música de fondo en toda la app, sin cortes, sin salir de Superlimpi.app ✨</p></div><Button size="sm" variant="secondary" disabled={subiendo} onClick={() => fileRef.current?.click()}><Upload className="size-4" /> {subiendo ? "Subiendo…" : "Subir"}</Button></div>
       <input ref={fileRef} type="file" accept="audio/*" multiple hidden onChange={(e) => subir(e.target.files)} />
-      {player.pistas.length === 0 ? <p className="text-sm text-muted-foreground">Subí tus canciones o tu lista (MP3, M4A, WAV…) y armá tu playlist.</p> : <>
+      {player.pistas.length === 0 ? <p className="text-sm text-muted-foreground">Subí tus archivos de audio o tu lista completa (podés elegir varios a la vez: MP3, M4A, WAV…).</p> : <>
         <div className="flex items-center gap-2 rounded-lg bg-primary-soft p-2">
           <Button size="icon" aria-label={player.playing ? "Pausar" : "Reproducir"} onClick={player.toggle}>{player.playing ? <Pause className="size-4" /> : <Play className="size-4" />}</Button>
           <Button size="icon" variant="ghost" aria-label="Siguiente pista" onClick={player.next}><SkipForward className="size-4" /></Button>
