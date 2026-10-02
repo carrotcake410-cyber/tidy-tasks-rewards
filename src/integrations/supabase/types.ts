@@ -49,30 +49,36 @@ export type Database = {
       }
       certificates: {
         Row: {
+          competencies: string[]
           display_name: string
           id: string
           issued_at: string
           learned_techniques: string[]
+          practical_hours: number
           specialty: string
           updated_at: string
           user_id: string
           verification_code: string
         }
         Insert: {
+          competencies?: string[]
           display_name: string
           id?: string
           issued_at?: string
           learned_techniques?: string[]
+          practical_hours?: number
           specialty?: string
           updated_at?: string
           user_id: string
           verification_code?: string
         }
         Update: {
+          competencies?: string[]
           display_name?: string
           id?: string
           issued_at?: string
           learned_techniques?: string[]
+          practical_hours?: number
           specialty?: string
           updated_at?: string
           user_id?: string
@@ -347,39 +353,51 @@ export type Database = {
       tasks: {
         Row: {
           actual_minutes: number | null
+          assignee_id: string | null
           completed: boolean
           completed_at: string | null
           created_at: string
+          due_at: string | null
           estimated_minutes: number
           id: string
           points: number
           room_id: string | null
+          status: Database["public"]["Enums"]["task_status"]
+          team_id: string | null
           title: string
           updated_at: string
           user_id: string
         }
         Insert: {
           actual_minutes?: number | null
+          assignee_id?: string | null
           completed?: boolean
           completed_at?: string | null
           created_at?: string
+          due_at?: string | null
           estimated_minutes?: number
           id?: string
           points?: number
           room_id?: string | null
+          status?: Database["public"]["Enums"]["task_status"]
+          team_id?: string | null
           title: string
           updated_at?: string
           user_id: string
         }
         Update: {
           actual_minutes?: number | null
+          assignee_id?: string | null
           completed?: boolean
           completed_at?: string | null
           created_at?: string
+          due_at?: string | null
           estimated_minutes?: number
           id?: string
           points?: number
           room_id?: string | null
+          status?: Database["public"]["Enums"]["task_status"]
+          team_id?: string | null
           title?: string
           updated_at?: string
           user_id?: string
@@ -392,6 +410,72 @@ export type Database = {
             referencedRelation: "rooms"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tasks_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teams: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          owner_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          owner_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          owner_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          role: Database["public"]["Enums"]["team_role"]
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          role: Database["public"]["Enums"]["team_role"]
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          role?: Database["public"]["Enums"]["team_role"]
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_roles_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
         ]
       }
     }
@@ -399,11 +483,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_premium: { Args: { _user_id: string }; Returns: boolean }
+      is_team_admin: {
+        Args: { _team_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_team_member: {
+        Args: { _team_id: string; _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
       plan_type: "gratuito" | "premium"
       space_type: "hogar" | "oficina" | "comercio" | "hotel"
+      task_status: "pendiente" | "en_proceso" | "completada" | "aprobada"
+      team_role: "administrador" | "ejecutor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -533,6 +627,8 @@ export const Constants = {
     Enums: {
       plan_type: ["gratuito", "premium"],
       space_type: ["hogar", "oficina", "comercio", "hotel"],
+      task_status: ["pendiente", "en_proceso", "completada", "aprobada"],
+      team_role: ["administrador", "ejecutor"],
     },
   },
 } as const
