@@ -36,13 +36,13 @@ const NAV = [
   { to: "/inicio", label: "Inicio", icon: Home },
   { to: "/espacios", label: "Espacios", icon: LayoutGrid },
   { to: "/tareas", label: "Tareas", icon: ListChecks },
+  { to: "/musica", label: "Música", icon: Music, premium: true },
   { to: "/supervision", label: "Supervisión", icon: Eye },
   { to: "/tiempo", label: "Tiempo", icon: Timer },
   { to: "/gastos", label: "Gastos", icon: Receipt },
   { to: "/curso", label: "Curso", icon: GraduationCap },
   { to: "/banco", label: "Técnicas", icon: Library },
   { to: "/recompensas", label: "Premios", icon: Trophy },
-  { to: "/musica", label: "Música", icon: Music, premium: true },
   { to: "/planes", label: "Planes", icon: Crown },
 ] as const;
 
