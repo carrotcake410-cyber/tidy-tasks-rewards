@@ -3,7 +3,7 @@
 - [x] Mantener la versión gratuita útil con hogar, tiempos, recordatorios, gastos y consejo diario
 - [x] Presentar Premium como desbloqueo completo con cuatro tipos de espacio
 - [x] Mostrar solamente “Versión Profesional · Próximamente” sin funciones de equipo
-- [ ] Verificar marca, paleta azul/verde/rojo y experiencia móvil
+- [x] Verificar marca, paleta azul/verde/rojo y experiencia móvil
 - [x] Unificar la marca y comunicación de planes
 - [x] Aplicar límites del curso y certificado Premium verificable
 - [x] Crear banco de técnicas, PDFs y plantillas

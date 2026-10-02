@@ -163,7 +163,6 @@ function Landing() {
         </div>
       </section>
 
-      <p className="mx-auto mb-16 max-w-5xl px-5 text-center font-display font-bold text-primary">Versión Profesional · Próximamente</p>
 
       <footer className="border-t px-5 py-8 text-center text-sm text-muted-foreground">
         Superlimpi.app — {ESLOGAN}
