@@ -30,12 +30,13 @@ const GRATIS = [
 const PREMIUM = [
   "Todo lo incluido en el Plan Gratuito",
   "Checklists para hogar, oficina, comercio y hotel",
+  "Supervisión y progreso compartido en tiempo real",
   "Widget de tareas en el inicio",
   "Tu música: Spotify, YouTube Music o archivos propios",
   "Recompensas 100% personalizables",
   "Historial detallado de gastos",
   "Biblioteca completa de técnicas y consejos",
-  "Curso completo y Certificación oficial",
+  "Curso completo y Certificación oficial descargable en PDF",
   "Soporte prioritario",
 ];
 

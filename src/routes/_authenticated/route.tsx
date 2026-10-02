@@ -5,6 +5,7 @@ import { Marca } from "@/components/Marca";
 import { Button } from "@/components/ui/button";
 import { useProfile } from "@/hooks/useSuperlimpi";
 import { AudioPlayerProvider } from "@/components/AudioPlayer";
+import { AvisosEnVivo } from "@/components/AvisosEnVivo";
 import {
   Home,
   LayoutGrid,
@@ -17,6 +18,7 @@ import {
   LogOut,
   Star,
   Library,
+  Eye,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -33,6 +35,7 @@ const NAV = [
   { to: "/inicio", label: "Inicio", icon: Home },
   { to: "/espacios", label: "Espacios", icon: LayoutGrid },
   { to: "/tareas", label: "Tareas", icon: ListChecks },
+  { to: "/supervision", label: "Supervisión", icon: Eye },
   { to: "/tiempo", label: "Tiempo", icon: Timer },
   { to: "/gastos", label: "Gastos", icon: Receipt },
   { to: "/curso", label: "Curso", icon: GraduationCap },
@@ -55,6 +58,7 @@ function AppLayout() {
 
   return (
     <AudioPlayerProvider>
+    <AvisosEnVivo />
     <div className="min-h-screen bg-background pb-24">
       <header className="onda sticky top-0 z-20 text-primary-foreground sombra-suave">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
