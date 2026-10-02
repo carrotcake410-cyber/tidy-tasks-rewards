@@ -72,7 +72,7 @@ function AppLayout() {
               {profile?.points ?? 0}
             </span>
             {profile?.plan === "premium" && (
-              <span className="flex items-center gap-1 rounded-full bg-oro px-2.5 py-1 text-xs font-bold text-oro-foreground">
+              <span className="flex items-center gap-1 rounded-full bg-rojo px-2.5 py-1 text-xs font-bold text-rojo-foreground">
                 <Crown className="size-3.5" /> Premium
               </span>
             )}

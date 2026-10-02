@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useRooms, useSpaces } from "@/hooks/useSuperlimpi";
+import { useProfile, useRooms, useSpaces } from "@/hooks/useSuperlimpi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,8 +31,10 @@ function Espacios() {
   const qc = useQueryClient();
   const { data: spaces = [], isLoading } = useSpaces();
   const { data: rooms = [] } = useRooms();
+  const { data: profile } = useProfile();
   const [nombre, setNombre] = useState("");
   const [tipo, setTipo] = useState<TipoEspacio>("hogar");
+  const premium = profile?.plan === "premium";
 
   const crear = useMutation({
     mutationFn: async () => {
@@ -102,21 +104,24 @@ function Espacios() {
         <div className="space-y-2">
           <Label>Tipo</Label>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {TIPOS_ESPACIO.map((t) => (
+            {TIPOS_ESPACIO.map((t) => {
+              const bloqueado = t.value !== "hogar" && !premium;
+              return (
               <button
                 key={t.value}
                 type="button"
-                onClick={() => setTipo(t.value)}
+                onClick={() => !bloqueado && setTipo(t.value)}
+                disabled={bloqueado}
                 className={`rounded-xl border px-3 py-2 text-sm font-semibold transition-colors ${
                   tipo === t.value
                     ? "border-primary bg-primary-soft text-primary"
-                    : "bg-card text-muted-foreground"
+                    : "bg-card text-muted-foreground disabled:opacity-50"
                 }`}
               >
                 <span className="mr-1">{t.emoji}</span>
-                {t.label}
+                {t.label}{bloqueado ? " · Premium" : ""}
               </button>
-            ))}
+            )})}
           </div>
         </div>
         <Button type="submit" className="w-full" disabled={crear.isPending}>
