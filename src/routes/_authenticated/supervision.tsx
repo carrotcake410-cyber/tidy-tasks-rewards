@@ -54,7 +54,7 @@ function Supervision() {
   const url = link?.active && typeof window !== "undefined" ? `${window.location.origin}/supervisar/${link.token}` : "";
 
   async function activarAvisos() {
-    if (typeof Notification === "undefined") return toast.error("Tu navegador no admite notificaciones.");
+    if (typeof Notification === "undefined") { toast.error("Tu navegador no admite notificaciones."); return; }
     const r = await Notification.requestPermission();
     setPermiso(r);
     if (r === "granted") toast.success("Avisos activados en este dispositivo.");
