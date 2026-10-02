@@ -483,15 +483,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_premium: { Args: { _user_id: string }; Returns: boolean }
-      is_team_admin: {
-        Args: { _team_id: string; _user_id: string }
-        Returns: boolean
-      }
-      is_team_member: {
-        Args: { _team_id: string; _user_id: string }
-        Returns: boolean
-      }
+      [_ in never]: never
     }
     Enums: {
       plan_type: "gratuito" | "premium"
