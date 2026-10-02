@@ -48,7 +48,6 @@ export async function descargarCertificadoPDF(cert: Cert) {
   doc.setTextColor(...rojo); doc.setFont("helvetica", "bold"); doc.setFontSize(9);
   doc.text("SELLO OFICIAL", cx, cy - 5, { align: "center" });
   doc.setFontSize(10); doc.text("Superlimpi.app", cx, cy + 1, { align: "center" });
-  doc.setFontSize(14); doc.text("★", cx, cy + 9, { align: "center" });
 
   doc.save(`Certificado-Superlimpi-${cert.verification_code}.pdf`);
 }
