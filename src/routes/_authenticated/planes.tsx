@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CONSEJOS_PREMIUM } from "@/lib/superlimpi";
 import { MusicaPremium } from "@/components/MusicaPremium";
 import { toast } from "sonner";
-import { Check, Crown, Lightbulb, Music, Pause, Play, Sparkles } from "lucide-react";
+import { Check, Crown, Lightbulb, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/planes")({
   head: () => ({ meta: [
@@ -31,7 +31,7 @@ const PREMIUM = [
   "Todo lo incluido en el Plan Gratuito",
   "Checklists para hogar, oficina, comercio y hotel",
   "Widget de tareas en el inicio",
-  "Música dinámica continua",
+  "Tu música: Spotify, YouTube Music o archivos propios",
   "Recompensas 100% personalizables",
   "Historial detallado de gastos",
   "Biblioteca completa de técnicas y consejos",
