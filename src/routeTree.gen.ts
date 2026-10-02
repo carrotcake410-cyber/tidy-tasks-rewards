@@ -18,6 +18,7 @@ import { Route as AuthenticatedCursoRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedEspaciosRouteImport } from './routes/_authenticated/espacios'
 import { Route as AuthenticatedGastosRouteImport } from './routes/_authenticated/gastos'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedMusicaRouteImport } from './routes/_authenticated/musica'
 import { Route as AuthenticatedPlanesRouteImport } from './routes/_authenticated/planes'
 import { Route as AuthenticatedRecompensasRouteImport } from './routes/_authenticated/recompensas'
 import { Route as AuthenticatedSupervisionRouteImport } from './routes/_authenticated/supervision'
@@ -69,6 +70,11 @@ const AuthenticatedGastosRoute = AuthenticatedGastosRouteImport.update({
 const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   id: '/inicio',
   path: '/inicio',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMusicaRoute = AuthenticatedMusicaRouteImport.update({
+  id: '/musica',
+  path: '/musica',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPlanesRoute = AuthenticatedPlanesRouteImport.update({
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/espacios': typeof AuthenticatedEspaciosRoute
   '/gastos': typeof AuthenticatedGastosRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/musica': typeof AuthenticatedMusicaRoute
   '/planes': typeof AuthenticatedPlanesRoute
   '/recompensas': typeof AuthenticatedRecompensasRoute
   '/supervision': typeof AuthenticatedSupervisionRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/espacios': typeof AuthenticatedEspaciosRoute
   '/gastos': typeof AuthenticatedGastosRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/musica': typeof AuthenticatedMusicaRoute
   '/planes': typeof AuthenticatedPlanesRoute
   '/recompensas': typeof AuthenticatedRecompensasRoute
   '/supervision': typeof AuthenticatedSupervisionRoute
@@ -163,6 +171,7 @@ export interface FileRoutesById {
   '/_authenticated/espacios': typeof AuthenticatedEspaciosRoute
   '/_authenticated/gastos': typeof AuthenticatedGastosRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/musica': typeof AuthenticatedMusicaRoute
   '/_authenticated/planes': typeof AuthenticatedPlanesRoute
   '/_authenticated/recompensas': typeof AuthenticatedRecompensasRoute
   '/_authenticated/supervision': typeof AuthenticatedSupervisionRoute
@@ -183,6 +192,7 @@ export interface FileRouteTypes {
     | '/espacios'
     | '/gastos'
     | '/inicio'
+    | '/musica'
     | '/planes'
     | '/recompensas'
     | '/supervision'
@@ -201,6 +211,7 @@ export interface FileRouteTypes {
     | '/espacios'
     | '/gastos'
     | '/inicio'
+    | '/musica'
     | '/planes'
     | '/recompensas'
     | '/supervision'
@@ -220,6 +231,7 @@ export interface FileRouteTypes {
     | '/_authenticated/espacios'
     | '/_authenticated/gastos'
     | '/_authenticated/inicio'
+    | '/_authenticated/musica'
     | '/_authenticated/planes'
     | '/_authenticated/recompensas'
     | '/_authenticated/supervision'
@@ -304,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/musica': {
+      id: '/_authenticated/musica'
+      path: '/musica'
+      fullPath: '/musica'
+      preLoaderRoute: typeof AuthenticatedMusicaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/planes': {
       id: '/_authenticated/planes'
       path: '/planes'
@@ -369,6 +388,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEspaciosRoute: typeof AuthenticatedEspaciosRoute
   AuthenticatedGastosRoute: typeof AuthenticatedGastosRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedMusicaRoute: typeof AuthenticatedMusicaRoute
   AuthenticatedPlanesRoute: typeof AuthenticatedPlanesRoute
   AuthenticatedRecompensasRoute: typeof AuthenticatedRecompensasRoute
   AuthenticatedSupervisionRoute: typeof AuthenticatedSupervisionRoute
@@ -383,6 +403,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEspaciosRoute: AuthenticatedEspaciosRoute,
   AuthenticatedGastosRoute: AuthenticatedGastosRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedMusicaRoute: AuthenticatedMusicaRoute,
   AuthenticatedPlanesRoute: AuthenticatedPlanesRoute,
   AuthenticatedRecompensasRoute: AuthenticatedRecompensasRoute,
   AuthenticatedSupervisionRoute: AuthenticatedSupervisionRoute,

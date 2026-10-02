@@ -13,4 +13,5 @@
 - [x] Supervisión Premium en tiempo real con enlace y avisos en la app
 - [x] Certificado oficial descargable en PDF
 - [x] Confirmación por correo de tareas completadas (envía al verificarse el dominio)
+- [x] Pestaña de Música visible únicamente para Premium
 - [ ] Enlace a tienda externa del curso (falta URL)
