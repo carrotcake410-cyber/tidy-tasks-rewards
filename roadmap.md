@@ -1,10 +1,9 @@
 # Roadmap
-- [ ] Incorporar modos Personal y Gestión con Administrador y Ejecutor
-- [ ] Añadir asignaciones, plazos, estados en tiempo real e historial por persona y fecha
-- [ ] Replantear certificado por competencias y horas prácticas
-- [ ] Añadir costos por servicio, productividad y PDFs operativos
-- [ ] Ajustar música a cuatro playlists complementarias activables
-- [ ] Separar recompensas personales de reportes formales de gestión
+- [ ] Aplicar el documento cargado como única definición de planes y alcance
+- [ ] Mantener la versión gratuita útil con hogar, tiempos, recordatorios, gastos y consejo diario
+- [ ] Presentar Premium como desbloqueo completo con cuatro tipos de espacio
+- [ ] Mostrar solamente “Versión Profesional · Próximamente” sin funciones de equipo
+- [ ] Verificar marca, paleta azul/verde/rojo y experiencia móvil
 - [x] Unificar la marca y comunicación de planes
 - [x] Aplicar límites del curso y certificado Premium verificable
 - [x] Crear banco de técnicas, PDFs y plantillas
