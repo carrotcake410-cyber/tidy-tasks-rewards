@@ -17,7 +17,6 @@ import {
   LogOut,
   Star,
   Library,
-  BriefcaseBusiness,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -36,7 +35,6 @@ const NAV = [
   { to: "/tareas", label: "Tareas", icon: ListChecks },
   { to: "/tiempo", label: "Tiempo", icon: Timer },
   { to: "/gastos", label: "Gastos", icon: Receipt },
-  { to: "/negocio", label: "Negocio", icon: BriefcaseBusiness },
   { to: "/curso", label: "Curso", icon: GraduationCap },
   { to: "/banco", label: "Técnicas", icon: Library },
   { to: "/recompensas", label: "Premios", icon: Trophy },

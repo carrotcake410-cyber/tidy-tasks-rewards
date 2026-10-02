@@ -12,9 +12,9 @@ import { Check, Crown, Lightbulb, Music, Pause, Play, Sparkles } from "lucide-re
 export const Route = createFileRoute("/_authenticated/planes")({
   head: () => ({ meta: [
     { title: "Planes — Superlimpi.app" },
-    { name: "description", content: "Gratuito para organizarse. Premium para certificarse y emprender." },
+    { name: "description", content: "Compará el Plan Gratuito y la experiencia completa de Superlimpi.app Premium." },
     { property: "og:title", content: "Planes — Superlimpi.app" },
-    { property: "og:description", content: "Gratuito para organizarse. Premium para certificarse y emprender." },
+    { property: "og:description", content: "Organizá tu hogar gratis o desbloqueá todo con Superlimpi.app Premium." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ]}), component: Planes,
