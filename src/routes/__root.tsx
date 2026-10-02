@@ -22,7 +22,7 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página no encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          La página que buscás no existe o fue movida.
+          La página que buscas no existe o fue movida.
         </p>
         <div className="mt-6">
           <Link
@@ -51,7 +51,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Esta página no cargó
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Algo salió mal. Podés reintentar o volver al inicio.
+          Algo salió mal. Puedes reintentar o volver al inicio.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button

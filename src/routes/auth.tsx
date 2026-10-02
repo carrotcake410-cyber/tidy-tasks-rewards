@@ -16,12 +16,12 @@ export const Route = createFileRoute("/auth")({
       { title: "Entrar — Superlimpi.app" },
       {
         name: "description",
-        content: "Creá tu cuenta o iniciá sesión en Superlimpi.app para organizar tu limpieza.",
+        content: "Crea tu cuenta o inicia sesión en Superlimpi.app para organizar tu limpieza.",
       },
       { property: "og:title", content: "Entrar — Superlimpi.app" },
       {
         property: "og:description",
-        content: "Creá tu cuenta gratis y empezá a organizar la limpieza con superpoderes.",
+        content: "Crea tu cuenta gratis y empieza a organizar la limpieza con superpoderes.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -49,7 +49,7 @@ function AuthPage() {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
     if (error) {
-      toast.error("No pudimos entrar: revisá el correo y la contraseña.");
+      toast.error("No pudimos iniciar sesión: revisa el correo y la contraseña.");
       return;
     }
     navigate({ to: "/inicio", replace: true });
@@ -70,15 +70,15 @@ function AuthPage() {
     if (error) {
       toast.error(
         error.message.includes("already")
-          ? "Ese correo ya tiene una cuenta. Probá iniciar sesión."
-          : "No pudimos crear la cuenta. Intentá de nuevo.",
+          ? "Ese correo ya tiene una cuenta. Intenta iniciar sesión."
+          : "No pudimos crear la cuenta. Inténtalo de nuevo.",
       );
       return;
     }
     if (data.session) {
       navigate({ to: "/inicio", replace: true });
     } else {
-      toast.success("Revisá tu correo para confirmar la cuenta.");
+      toast.success("Revisa tu correo para confirmar la cuenta.");
     }
   }
 
