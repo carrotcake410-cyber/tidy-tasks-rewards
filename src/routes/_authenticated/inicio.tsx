@@ -62,6 +62,11 @@ function Inicio() {
         <p className="text-sm text-muted-foreground">{ESLOGAN}</p>
       </div>
 
+      <div className="rounded-lg border border-verde/30 bg-verde-soft p-4">
+        <p className="flex items-center gap-2 font-display font-bold"><Lightbulb className="size-4 text-verde" /> Consejo del día</p>
+        <p className="mt-1 text-sm text-muted-foreground">{consejo}</p>
+      </div>
+
       <div className="tarjeta p-5">
         <div className="flex items-center justify-between">
           <p className="font-display font-bold">Progreso de tareas</p>
@@ -112,12 +117,6 @@ function Inicio() {
               ))}
             </ul>
           )}
-          <div className="mt-4 rounded-xl bg-verde-soft p-3 text-sm">
-            <p className="flex items-center gap-2 font-semibold">
-              <Lightbulb className="size-4" /> Consejo del día
-            </p>
-            <p className="mt-1 text-muted-foreground">{consejo}</p>
-          </div>
         </div>
       ) : (
         <div className="tarjeta overflow-hidden">
@@ -126,9 +125,9 @@ function Inicio() {
             <p className="font-display font-bold">Desbloqueá Premium</p>
           </div>
           <div className="p-5 text-sm text-muted-foreground">
-            Certificación verificable, plantillas, herramientas para emprender, música, widget y soporte prioritario.
+            Todos los espacios, música continua, widget, recompensas editables, biblioteca completa, curso y certificación oficial.
             <Button asChild className="mt-4 w-full">
-              <Link to="/planes">Ver planes</Link>
+              <Link to="/planes">Pasar a Premium — Desbloquear todo</Link>
             </Button>
           </div>
         </div>
@@ -154,7 +153,7 @@ function Inicio() {
         <Link to="/curso" className="tarjeta p-5 transition-shadow hover:sombra-flotante">
           <p className="font-display font-bold">Curso</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {modulosHechos}/{esPremium ? MODULOS_CURSO.length : 2} módulos disponibles completados.
+            {esPremium ? `${modulosHechos}/${MODULOS_CURSO.length} módulos completados.` : "Curso completo disponible con Premium."}
           </p>
         </Link>
         <Link to="/recompensas" className="tarjeta p-5 transition-shadow hover:sombra-flotante">
