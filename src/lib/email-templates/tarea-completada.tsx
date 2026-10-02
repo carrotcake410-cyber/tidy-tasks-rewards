@@ -24,7 +24,7 @@ function TareaCompletada({ nombre = "", tarea = "una tarea", ambiente = "" }: Pr
 
 export const template = {
   component: TareaCompletada,
-  subject: (d) => `Tarea completada: ${d.tarea ?? "Superlimpi.app"}`,
+  subject: (d) => `Tarea completada: ${d["tarea"] ?? "Superlimpi.app"}`,
   displayName: "Tarea completada",
   previewData: { nombre: "María", tarea: "Limpiar la cocina", ambiente: "Hogar · Cocina" },
 } satisfies TemplateEntry;
