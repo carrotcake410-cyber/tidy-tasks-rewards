@@ -16,10 +16,10 @@ export const Route = createFileRoute("/_authenticated/espacios")({
       { title: "Espacios — Superlimpi.app" },
       {
         name: "description",
-        content: "Creá y editá tus espacios: hogar, oficina, comercio u hotel con sus ambientes.",
+        content: "Crea y edita tus espacios: hogar, oficina, comercio u hotel con sus ambientes.",
       },
       { property: "og:title", content: "Espacios — Superlimpi.app" },
-      { property: "og:description", content: "Organizá hogar, oficina, comercio u hotel." },
+      { property: "og:description", content: "Organiza tu hogar, oficina, comercio u hotel." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -133,7 +133,7 @@ function Espacios() {
         {isLoading && <p className="text-sm text-muted-foreground">Cargando…</p>}
         {!isLoading && spaces.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            Todavía no tenés espacios. Creá el primero arriba.
+            Todavía no tienes espacios. Crea el primero arriba.
           </p>
         )}
         {spaces.map((s) => {

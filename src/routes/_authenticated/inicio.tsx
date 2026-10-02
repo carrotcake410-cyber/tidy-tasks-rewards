@@ -100,7 +100,7 @@ function Inicio() {
           </p>
           {pendientes.length === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              No tenés tareas pendientes. ¡Todo brillando!
+              No tienes tareas pendientes. ¡Todo está brillante!
             </p>
           ) : (
             <ul className="mt-3 space-y-2">
@@ -122,7 +122,7 @@ function Inicio() {
         <div className="tarjeta overflow-hidden">
           <div className="onda flex items-center gap-2 px-5 py-3 text-primary-foreground">
             <Crown className="size-4" />
-            <p className="font-display font-bold">Desbloqueá Premium</p>
+            <p className="font-display font-bold">Desbloquea Premium</p>
           </div>
           <div className="p-5 text-sm text-muted-foreground">
             Todos los espacios, música continua, widget, recompensas editables, biblioteca completa, curso y certificación oficial.
@@ -138,7 +138,7 @@ function Inicio() {
           <p className="font-display font-bold">Tus espacios</p>
           <p className="mt-1 text-sm text-muted-foreground">
             {spaces.length === 0
-              ? "Todavía no creaste ninguno. Empezá por tu hogar."
+              ? "Todavía no has creado ninguno. Empieza por tu hogar."
               : `${spaces.length} espacio${spaces.length > 1 ? "s" : ""} configurado${spaces.length > 1 ? "s" : ""}.`}
           </p>
         </Link>
@@ -161,7 +161,7 @@ function Inicio() {
             <Sparkles className="size-4 text-rojo" /> Puntos
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {esPremium ? `Tenés ${profile?.points ?? 0} puntos para canjear.` : "Las recompensas personalizadas son exclusivas de Premium."}
+            {esPremium ? `Tienes ${profile?.points ?? 0} puntos para canjear.` : "Las recompensas personalizadas son exclusivas de Premium."}
           </p>
         </Link>
       </div>

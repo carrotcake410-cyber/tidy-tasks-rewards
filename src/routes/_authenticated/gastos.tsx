@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/gastos")({
         content: "Inventario de insumos de limpieza y registro de compras con total del mes.",
       },
       { property: "og:title", content: "Gastos e insumos — Superlimpi.app" },
-      { property: "og:description", content: "Controlá qué tenés y cuánto gastás en limpieza." },
+      { property: "og:description", content: "Controla qué tienes y cuánto gastas en limpieza." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

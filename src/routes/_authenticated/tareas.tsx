@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/tareas")({
       { title: "Tareas — Superlimpi.app" },
       {
         name: "description",
-        content: "Tu checklist de limpieza por ambiente: creá tareas y marcá las completadas.",
+        content: "Tu lista de limpieza por ambiente: crea tareas y marca las completadas.",
       },
       { property: "og:title", content: "Tareas — Superlimpi.app" },
       { property: "og:description", content: "Checklist de limpieza con puntos por tarea." },
@@ -112,7 +112,7 @@ function Tareas() {
 
       {rooms.length === 0 && (
         <div className="tarjeta p-5 text-sm text-muted-foreground">
-          Primero creá un espacio con ambientes para asignar tus tareas.
+          Primero crea un espacio con ambientes para asignar tus tareas.
           <Button asChild className="mt-3 w-full">
             <Link to="/espacios">Ir a Espacios</Link>
           </Button>
@@ -141,7 +141,7 @@ function Tareas() {
             <Label>Ambiente</Label>
             <Select value={roomId} onValueChange={setRoomId}>
               <SelectTrigger>
-                <SelectValue placeholder="Elegí un ambiente" />
+                <SelectValue placeholder="Elige un ambiente" />
               </SelectTrigger>
               <SelectContent>
                 {rooms.map((r) => (
@@ -177,7 +177,7 @@ function Tareas() {
       <section className="space-y-2">
         <h2 className="font-display font-bold">Pendientes ({pendientes.length})</h2>
         {pendientes.length === 0 && !isLoading && (
-          <p className="text-sm text-muted-foreground">No tenés tareas pendientes.</p>
+          <p className="text-sm text-muted-foreground">No tienes tareas pendientes.</p>
         )}
         {pendientes.map((t) => (
           <div key={t.id} className="tarjeta flex items-center gap-3 p-4">
@@ -192,7 +192,7 @@ function Tareas() {
               <p className="truncate font-semibold">{t.title}</p>
               <p className="text-xs text-muted-foreground">
                 {nombreAmbiente(t.room_id)} · estimado {formatMinutes(t.estimated_minutes)}
-                {t.reminder_at ? ` · aviso ${new Date(t.reminder_at).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" })}` : ""}
+                {t.reminder_at ? ` · aviso ${new Date(t.reminder_at).toLocaleString("es", { dateStyle: "short", timeStyle: "short" })}` : ""}
               </p>
             </div>
             <Button
