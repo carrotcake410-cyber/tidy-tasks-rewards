@@ -50,6 +50,7 @@ export const Route = createFileRoute("/lovable/email/transactional/preview")({
             continue
           }
 
+          if (!entry) continue
           try {
             const html = await render(
               React.createElement(entry.component, entry.previewData)
