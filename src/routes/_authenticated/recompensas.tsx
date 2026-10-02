@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/recompensas")({
       { title: "Recompensas — Superlimpi.app" },
       {
         name: "description",
-        content: "Ganá puntos por cada tarea y canjealos por los premios que vos creás.",
+        content: "Gana puntos por cada tarea y canjéalos por los premios que tú creas.",
       },
       { property: "og:title", content: "Recompensas — Superlimpi.app" },
       { property: "og:description", content: "Tus puntos, tus premios." },
@@ -103,7 +103,7 @@ function Recompensas() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["redemptions"] });
-      toast.success("¡Premio canjeado! Disfrutalo 🎉");
+      toast.success("¡Premio canjeado! Disfrútalo 🎉");
     },
     onError: () => toast.error("No pudimos canjear el premio."),
   });
@@ -115,7 +115,7 @@ function Recompensas() {
       <div>
         <h1 className="font-display text-2xl font-bold">Recompensas</h1>
         <p className="text-sm text-muted-foreground">
-          Sumás puntos limpiando y los canjeás por premios que vos elegís.
+          Sumas puntos al limpiar y los canjeas por premios que tú eliges.
         </p>
       </div>
 
@@ -140,7 +140,7 @@ function Recompensas() {
       >
         <div className="flex items-center justify-between gap-3"><p className="font-display font-bold">Crear un premio</p>{!esPremium && <span className="rounded bg-rojo-soft px-2 py-1 text-xs font-bold text-rojo">PREMIUM</span>}</div>
         <div className="space-y-2">
-          <Label htmlFor="t">¿Con qué te querés premiar?</Label>
+          <Label htmlFor="t">¿Con qué quieres premiarte?</Label>
           <Input
             id="t"
             value={titulo}
@@ -248,7 +248,7 @@ function Recompensas() {
         {!esPremium && rewards.length > 0 && (
           <div className="tarjeta flex items-center gap-3 p-4 text-sm text-muted-foreground">
             <Crown className="size-4 text-rojo" />
-            <span className="flex-1">Editá y borrá premios con Premium.</span>
+            <span className="flex-1">Edita y elimina premios con Premium.</span>
             <Button asChild size="sm" variant="secondary">
               <Link to="/planes">Ver planes</Link>
             </Button>
@@ -266,7 +266,7 @@ function Recompensas() {
             >
               <span>{r.title}</span>
               <span className="text-xs text-muted-foreground">
-                −{r.cost_points} pts · {new Date(r.redeemed_at).toLocaleDateString("es-AR")}
+                −{r.cost_points} pts · {new Date(r.redeemed_at).toLocaleDateString("es")}
               </span>
             </div>
           ))}

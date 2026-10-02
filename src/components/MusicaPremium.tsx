@@ -51,7 +51,7 @@ export function MusicaPremium({ premium }: { premium: boolean }) {
       if (error) throw error;
     },
     onSuccess: () => { setEnlace(""); qc.invalidateQueries({ queryKey: ["music_links"] }); toast.success("Lista conectada."); },
-    onError: () => toast.error("Pegá un enlace de Spotify o YouTube Music válido."),
+    onError: () => toast.error("Pega un enlace válido de Spotify o YouTube Music."),
   });
 
   const quitarLink = async (id: string) => {
@@ -93,7 +93,7 @@ export function MusicaPremium({ premium }: { premium: boolean }) {
     <div className="tarjeta space-y-3 p-5">
       <p className="font-display font-bold">Conectar Spotify o YouTube Music</p>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); agregar.mutate(); }}>
-        <Input placeholder="Pegá el enlace de tu lista o canción" value={enlace} onChange={(e) => setEnlace(e.target.value)} />
+        <Input placeholder="Pega el enlace de tu lista o canción" value={enlace} onChange={(e) => setEnlace(e.target.value)} />
         <Button type="submit" disabled={!enlace || agregar.isPending}>Conectar</Button>
       </form>
       <p className="text-xs text-muted-foreground">Reproduce desde tu cuenta — usa los controles del servicio para avanzar, pausar y ajustar volumen</p>
@@ -106,7 +106,7 @@ export function MusicaPremium({ premium }: { premium: boolean }) {
     <div className="tarjeta space-y-3 p-5">
       <div className="flex items-center justify-between"><div><p className="font-display font-bold">Subir mi música</p><p className="text-xs text-muted-foreground">Música de fondo en toda la app, sin cortes, sin salir de Superlimpi.app ✨</p></div><Button size="sm" variant="secondary" disabled={subiendo} onClick={() => fileRef.current?.click()}><Upload className="size-4" /> {subiendo ? "Subiendo…" : "Subir"}</Button></div>
       <input ref={fileRef} type="file" accept="audio/*" multiple hidden onChange={(e) => subir(e.target.files)} />
-      {player.pistas.length === 0 ? <p className="text-sm text-muted-foreground">Subí tus archivos de audio o tu lista completa (podés elegir varios a la vez: MP3, M4A, WAV…).</p> : <>
+      {player.pistas.length === 0 ? <p className="text-sm text-muted-foreground">Sube tus archivos de audio o tu lista completa (puedes elegir varios a la vez: MP3, M4A, WAV…).</p> : <>
         <div className="flex items-center gap-2 rounded-lg bg-primary-soft p-2">
           <Button size="icon" aria-label={player.playing ? "Pausar" : "Reproducir"} onClick={player.toggle}>{player.playing ? <Pause className="size-4" /> : <Play className="size-4" />}</Button>
           <Button size="icon" variant="ghost" aria-label="Siguiente pista" onClick={player.next}><SkipForward className="size-4" /></Button>

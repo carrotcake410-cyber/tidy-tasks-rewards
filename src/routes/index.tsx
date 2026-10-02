@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Organizá la limpieza de tu hogar y desbloqueá toda la experiencia con Superlimpi.app Premium.",
+          "Organiza la limpieza de tu hogar y desbloquea toda la experiencia con Superlimpi.app Premium.",
       },
       { property: "og:title", content: "Superlimpi.app — Limpieza con Superpoderes" },
       {
@@ -39,12 +39,12 @@ const FUNCIONES = [
   {
     icon: Home,
     titulo: "Tus espacios",
-    texto: "Organizá tu hogar gratis y desbloqueá oficina, comercio y hotel con Premium.",
+    texto: "Organiza tu hogar gratis y desbloquea oficina, comercio y hotel con Premium.",
   },
   {
     icon: ListChecks,
     titulo: "Checklist de tareas",
-    texto: "Armá la lista por ambiente y marcá lo que ya está hecho.",
+    texto: "Crea la lista por ambiente y marca lo que ya está hecho.",
   },
   {
     icon: Timer,
@@ -96,7 +96,7 @@ function Landing() {
             por fin bajo control
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-primary-foreground/85">
-             Organizá tu hogar gratis. Desbloqueá todo con Premium.
+             Organiza tu hogar gratis. Desbloquea todo con Premium.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="bg-rojo text-rojo-foreground hover:bg-rojo/90">

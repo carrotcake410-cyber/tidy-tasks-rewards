@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/tiempo")({
         content: "Cronómetro de limpieza y comparación entre tiempo estimado y tiempo real.",
       },
       { property: "og:title", content: "Tiempo — Superlimpi.app" },
-      { property: "og:description", content: "Medí cuánto tardás de verdad en cada tarea." },
+      { property: "og:description", content: "Mide cuánto tardas realmente en cada tarea." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -102,7 +102,7 @@ function Tiempo() {
       <div>
         <h1 className="font-display text-2xl font-bold">Tiempo</h1>
         <p className="text-sm text-muted-foreground">
-          Cronometrá una tarea y descubrí cuánto tarda en la vida real.
+          Cronometra una tarea y descubre cuánto tarda realmente.
         </p>
       </div>
 
@@ -111,7 +111,7 @@ function Tiempo() {
           <Label>Tarea a cronometrar</Label>
           <Select value={taskId} onValueChange={setTaskId}>
             <SelectTrigger>
-              <SelectValue placeholder="Elegí una tarea pendiente" />
+              <SelectValue placeholder="Elige una tarea pendiente" />
             </SelectTrigger>
             <SelectContent>
               {pendientes.map((t) => (
@@ -160,7 +160,7 @@ function Tiempo() {
         <h2 className="font-display font-bold">Estimado vs real</h2>
         {medidas.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">
-            Todavía no medimos ninguna tarea. Usá el cronómetro para empezar.
+            Todavía no hemos medido ninguna tarea. Usa el cronómetro para empezar.
           </p>
         ) : (
           <>
@@ -205,7 +205,7 @@ function Tiempo() {
 
       <section className="tarjeta p-5">
         <h2 className="flex items-center gap-2 font-display font-bold"><BarChart3 className="size-5 text-primary" /> Análisis de tiempo <span className="rounded bg-rojo px-2 py-0.5 text-[10px] font-bold text-rojo-foreground">PREMIUM</span></h2>
-        {premium ? <div className="mt-4 grid grid-cols-3 gap-3 text-center"><div className="rounded-lg bg-primary-soft p-3"><p className="font-display text-lg font-bold text-primary">{precision}%</p><p className="text-xs text-muted-foreground">Precisión</p></div><div className="rounded-lg bg-verde-soft p-3"><p className="font-display text-lg font-bold text-verde">{medidas.length}</p><p className="text-xs text-muted-foreground">Mediciones</p></div><div className="rounded-lg bg-rojo-soft p-3"><p className="font-display text-lg font-bold text-rojo">{diferencia > 0 ? "+" : ""}{diferencia} min</p><p className="text-xs text-muted-foreground">Desvío</p></div><p className="col-span-3 flex items-center gap-2 text-left text-sm text-muted-foreground"><TrendingDown className="size-4 text-verde" /> Usá estas métricas para optimizar tus próximas rutinas.</p></div> : <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Crown className="size-4 text-rojo" /> Premium transforma tus mediciones en indicadores detallados.</p>}
+        {premium ? <div className="mt-4 grid grid-cols-3 gap-3 text-center"><div className="rounded-lg bg-primary-soft p-3"><p className="font-display text-lg font-bold text-primary">{precision}%</p><p className="text-xs text-muted-foreground">Precisión</p></div><div className="rounded-lg bg-verde-soft p-3"><p className="font-display text-lg font-bold text-verde">{medidas.length}</p><p className="text-xs text-muted-foreground">Mediciones</p></div><div className="rounded-lg bg-rojo-soft p-3"><p className="font-display text-lg font-bold text-rojo">{diferencia > 0 ? "+" : ""}{diferencia} min</p><p className="text-xs text-muted-foreground">Desviación</p></div><p className="col-span-3 flex items-center gap-2 text-left text-sm text-muted-foreground"><TrendingDown className="size-4 text-verde" /> Usa estas métricas para optimizar tus próximas rutinas.</p></div> : <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Crown className="size-4 text-rojo" /> Premium transforma tus mediciones en indicadores detallados.</p>}
       </section>
     </div>
   );
