@@ -353,6 +353,7 @@ export type Database = {
           estimated_minutes: number
           id: string
           points: number
+          reminder_at: string | null
           room_id: string | null
           title: string
           updated_at: string
@@ -366,6 +367,7 @@ export type Database = {
           estimated_minutes?: number
           id?: string
           points?: number
+          reminder_at?: string | null
           room_id?: string | null
           title: string
           updated_at?: string
@@ -379,6 +381,7 @@ export type Database = {
           estimated_minutes?: number
           id?: string
           points?: number
+          reminder_at?: string | null
           room_id?: string | null
           title?: string
           updated_at?: string
